@@ -3,12 +3,54 @@
         <div class="timeline-dot" aria-hidden="true"></div>
         <div class="timeline-card">
             <div class="timeline-meta">
+                <time class="timeline-date">Aug 2026</time>
+                <span class="timeline-tag">Paper</span>
+            </div>
+            <h3 class="timeline-title">SEER-Bench paper accepted to EMNLP 2026 Findings</h3>
+            <p class="timeline-text">
+                Our paper "Dense Clinical Contrasts Enhance Medical Knowledge Updating in Large Language Models" was accepted to the Findings of EMNLP 2026. Congratulations to the whole team!
+            </p>
+        </div>
+    </article>
+
+    <article class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-card">
+            <div class="timeline-meta">
+                <time class="timeline-date">Jul 2026</time>
+                <span class="timeline-tag">Milestone</span>
+            </div>
+            <h3 class="timeline-title">Joined SMU as a Research Engineer</h3>
+            <p class="timeline-text">
+                I joined Singapore Management University as a Research Engineer, working on software engineering for the LLM era — API evolution and library migration.
+            </p>
+        </div>
+    </article>
+
+    <article class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-card">
+            <div class="timeline-meta">
+                <time class="timeline-date">Jul 2026</time>
+                <span class="timeline-tag">Paper</span>
+            </div>
+            <h3 class="timeline-title">SPIKE-Bench paper accepted to COLM 2026</h3>
+            <p class="timeline-text">
+                Our paper "A Blind Spot in Alignment: Quantifying Biosecurity Risks in Large Language Models" was accepted to COLM 2026. Many thanks to all collaborators!
+            </p>
+        </div>
+    </article>
+
+    <article class="timeline-item">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-card">
+            <div class="timeline-meta">
                 <time class="timeline-date">May 2026</time>
                 <span class="timeline-tag">Milestone</span>
             </div>
             <h3 class="timeline-title">Passed my MPhil thesis defense</h3>
             <p class="timeline-text">
-                I successfully passed my MPhil thesis defense on May 11, 2026.
+                I successfully passed my MPhil thesis defense at HKUST(GZ) on May 11, 2026.
             </p>
         </div>
     </article>

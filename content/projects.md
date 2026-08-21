@@ -1,6 +1,50 @@
 <div class="papers-list">
     <article class="paper-card">
         <div class="paper-image">
+            <span class="paper-venue">EMNLP 2026 Findings</span>
+            <img src="img/publications/seer-bench.png" alt="SEER-Bench">
+        </div>
+        <div class="paper-body">
+            <h3 class="paper-title">
+                Dense Clinical Contrasts Enhance Medical Knowledge Updating in Large Language Models
+            </h3>
+            <p class="paper-authors">
+                Yangmin Huang*, Shu Quan*, <strong>Geng He</strong>, Xin Ye, Qianyun Du, Zhiyang He, Jiaxue Hu, Xiaodong Tao
+                <em>(* equal contribution)</em>
+            </p>
+            <p class="paper-desc">
+                Introduced SEER-Bench, a temporally anchored oncology-staging benchmark that renders identical NCCN update events into four supervision formats (EMQ, MSQ, FITB, SAQ) under a matched training budget. Extended Matching Questions give the most stable external transfer and retention, letting a 4B model reach 64.8% answer accuracy on temporally anchored staging.
+            </p>
+            <div class="paper-meta">
+                <span class="paper-status accepted">Accepted</span>
+            </div>
+        </div>
+    </article>
+
+    <article class="paper-card">
+        <div class="paper-image">
+            <span class="paper-venue">COLM 2026</span>
+            <img src="img/publications/spike-bench.png" alt="SPIKE-Bench">
+        </div>
+        <div class="paper-body">
+            <h3 class="paper-title">
+                A Blind Spot in Alignment: Quantifying Biosecurity Risks in Large Language Models
+            </h3>
+            <p class="paper-authors">
+                Shu Quan, Tianfang Hao, Sitong Fang, <strong>Geng He</strong>, Jiayi Zhou, Boyuan Chen,
+                Kaile Wang, Donghai Hong, Juntao Dai, Yaodong Yang, Jiaming Ji
+            </p>
+            <p class="paper-desc">
+                Proposed SPIKE-Bench, coupling curated toxin-design prompts with a three-stage funnel over compliance, biological plausibility, and predicted toxicity, and the Functional Harmfulness Rate (FHR) metric. An audit of 32 LLMs shows refusal rate fails to predict functional risk; BioSafe-Guard substantially reduces predicted functional risk while preserving benign utility.
+            </p>
+            <div class="paper-meta">
+                <span class="paper-status accepted">Accepted</span>
+            </div>
+        </div>
+    </article>
+
+    <article class="paper-card">
+        <div class="paper-image">
             <span class="paper-venue">ACL 2026</span>
             <img src="img/publications/promedical.png" alt="ProMedical">
         </div>

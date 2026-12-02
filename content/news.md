@@ -22,7 +22,7 @@
             </div>
             <h3 class="timeline-title">Joined SMU as a Research Engineer</h3>
             <p class="timeline-text">
-                I joined Singapore Management University as a Research Engineer, working on software engineering for the LLM era — API evolution and library migration.
+                I joined Singapore Management University as a Research Engineer, focusing on Code LLMs, model compression, and LLM interpretability.
             </p>
         </div>
     </article>

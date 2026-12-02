@@ -58,8 +58,8 @@
                     </div>
                     <p class="xp-role">Research Engineer</p>
                     <ul class="xp-details">
-                        <li>Software engineering for the LLM era: API evolution and library migration.</li>
-                        <li>Building benchmarks and tooling for API-shift-aware code models.</li>
+                        <li>Research on Code LLMs, model compression, and LLM interpretability.</li>
+                        <li>Exploring efficient and transparent foundation models for code generation and reasoning.</li>
                     </ul>
                 </div>
             </div>
@@ -78,7 +78,7 @@
                     </div>
                     <p class="xp-role">Research Assistant</p>
                     <ul class="xp-details">
-                        <li>Worked on software engineering and Code LLM research.</li>
+                        <li>Worked on Code LLM and foundation model research.</li>
                     </ul>
                 </div>
             </div>

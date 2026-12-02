@@ -569,7 +569,7 @@ img {
     font-size: 13px;
     font-weight: 600;
     color: var(--color-text-secondary);
-    min-width: 80px;
+    min-width: 96px;
     flex-shrink: 0;
     font-variant-numeric: tabular-nums;
 }

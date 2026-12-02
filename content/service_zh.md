@@ -14,6 +14,7 @@
                     </div>
                     <p class="xp-role">数据科学与分析学域 (DSA Thrust) · 博士研究生 (Ph.D.)</p>
                     <ul class="xp-details">
+                        <li>导师：<a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">孙振俗教授 (Prof. Zhensu Sun)</a>。</li>
                         <li>研究方向聚焦代码大模型、大模型压缩与大模型可解释性。</li>
                     </ul>
                 </div>

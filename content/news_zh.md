@@ -8,7 +8,7 @@
             </div>
             <h3 class="timeline-title">即将入学香港科技大学（广州）DSA 学域攻读博士学位</h3>
             <p class="timeline-text">
-                将于 2027 年 1 月正式入学香港科技大学（广州）数据科学与分析学域（DSA Thrust）攻读博士学位（Ph.D.）！
+                将于 2027 年 1 月正式入学香港科技大学（广州）数据科学与分析学域（DSA Thrust）攻读博士学位（Ph.D.），师从孙振俗教授（Prof. Zhensu Sun）！
             </p>
         </div>
     </article>

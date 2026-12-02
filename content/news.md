@@ -8,7 +8,7 @@
             </div>
             <h3 class="timeline-title">Incoming Ph.D. student at HKUST(GZ) DSA Thrust</h3>
             <p class="timeline-text">
-                I will join the Data Science and Analytics (DSA) Thrust at The Hong Kong University of Science and Technology (Guangzhou) as a Ph.D. student in January 2027!
+                I will join the Data Science and Analytics (DSA) Thrust at The Hong Kong University of Science and Technology (Guangzhou) as a Ph.D. student in January 2027, advised by Prof. Zhensu Sun!
             </p>
         </div>
     </article>

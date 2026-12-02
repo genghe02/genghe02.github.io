@@ -14,6 +14,7 @@
                     </div>
                     <p class="xp-role">Ph.D. in Data Science and Analytics (DSA Thrust)</p>
                     <ul class="xp-details">
+                        <li>Advisor: <a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">Prof. Zhensu Sun</a>.</li>
                         <li>Research on Code LLMs, LLM compression, and LLM interpretability.</li>
                     </ul>
                 </div>

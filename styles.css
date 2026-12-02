@@ -249,6 +249,13 @@ img {
     color: var(--color-text);
 }
 
+.profile-name-cn {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.02em;
+}
+
 .profile-role {
     text-align: center;
     font-size: 14px;

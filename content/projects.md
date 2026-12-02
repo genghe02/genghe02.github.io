@@ -9,7 +9,7 @@
                 <a href="https://aclanthology.org/2026.findings-emnlp.1271/" target="_blank" rel="noopener noreferrer">Dense Clinical Contrasts Enhance Medical Knowledge Updating in Large Language Models</a>
             </h3>
             <p class="paper-authors">
-                Yangmin Huang*, Shu Quan*, <strong>Geng He</strong>, Xin Ye, Qianyun Du, Zhiyang He, Jiaxue Hu, Xiaodong Tao
+                Yangmin Huang*, Shu Quan*, <strong>He Geng</strong>, Xin Ye, Qianyun Du, Zhiyang He, Jiaxue Hu, Xiaodong Tao
                 <em>(* equal contribution)</em>
             </p>
             <p class="paper-desc">
@@ -31,7 +31,7 @@
                 <a href="https://arxiv.org/abs/2608.02684" target="_blank" rel="noopener noreferrer">A Blind Spot in Alignment: Quantifying Biosecurity Risks in Large Language Models</a>
             </h3>
             <p class="paper-authors">
-                Shu Quan, Tianfang Hao, Sitong Fang, <strong>Geng He</strong>, Jiayi Zhou, Boyuan Chen,
+                Shu Quan, Tianfang Hao, Sitong Fang, <strong>He Geng</strong>, Jiayi Zhou, Boyuan Chen,
                 Kaile Wang, Donghai Hong, Juntao Dai, Yaodong Yang, Jiaming Ji
             </p>
             <p class="paper-desc">
@@ -53,7 +53,7 @@
                 <a href="https://arxiv.org/abs/2604.08326" target="_blank" rel="noopener noreferrer">ProMedical: Hierarchical Fine-Grained Criteria Modeling for Medical LLM Alignment via Explicit Injection</a>
             </h3>
             <p class="paper-authors">
-                <strong>Geng He</strong>, Yangmin Huang, Lixian Lai, Qianyun Du, Hui Chu, Zhiyang He, Jiaxue Hu, Xiaodong Tao
+                <strong>He Geng</strong>, Yangmin Huang, Lixian Lai, Qianyun Du, Hui Chu, Zhiyang He, Jiaxue Hu, Xiaodong Tao
             </p>
             <p class="paper-desc">
                 Proposed ProMedical, a framework that leverages physician-derived rubrics and a multi-dimensional reward model to align LLMs with fine-grained clinical protocols. Achieved substantial improvements in medical accuracy and safety compliance over standard preference-tuning baselines.
@@ -74,7 +74,7 @@
                 <a href="https://aclanthology.org/2025.emnlp-main.1342/" target="_blank" rel="noopener noreferrer">VLA-Mark: A Cross-Modal Watermark for Large Vision-Language Alignment Models</a>
             </h3>
             <p class="paper-authors">
-                Shuliang Liu, Zheng Qi, Jesse Jiaxi Xu, Yibo Yan, Junyan Zhang, <strong>Geng He</strong>,
+                Shuliang Liu, Zheng Qi, Jesse Jiaxi Xu, Yibo Yan, Junyan Zhang, <strong>He Geng</strong>,
                 Aiwei Liu, Peijie Jiang, Jia Liu, Yik-Cheung Tam, Xuming Hu
             </p>
             <p class="paper-desc">
@@ -97,7 +97,7 @@
             </h3>
             <p class="paper-authors">
                 Shuliang Liu, Hongyi Liu, Aiwei Liu, Bingchen Duan, Zheng Qi, Yibo Yan,
-                <strong>Geng He</strong>, Peijie Jiang, Jia Liu, Xuming Hu
+                <strong>He Geng</strong>, Peijie Jiang, Jia Liu, Xuming Hu
             </p>
             <p class="paper-desc">
                 Introduced a proactive defense paradigm with three pillars: knowledge credibility, inference reliability, and input robustness. Demonstrated 63% improvement in misinformation prevention over traditional methods.

@@ -9,30 +9,36 @@
 <body>
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">He's Homepage</a>
+            <a href="index.html" class="logo" data-i18n="nav.logo">He's Homepage</a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">About</a></li>
-                <li><a href="news.html">News</a></li>
-                <li><a href="papers.html">Publications</a></li>
-                <li><a href="experience.html">Experience</a></li>
-                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="index.html" data-i18n="nav.about">About</a></li>
+                <li><a href="news.html" data-i18n="nav.news">News</a></li>
+                <li><a href="papers.html" data-i18n="nav.papers">Publications</a></li>
+                <li><a href="experience.html" data-i18n="nav.experience">Experience</a></li>
+                <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
             </ul>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
+            <div class="nav-actions">
+                <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language / 切换语言">
+                    <span class="lang-opt active" data-lang-opt="en">EN</span>
+                    <span class="lang-opt" data-lang-opt="zh">中文</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
     <main class="page-content">
         <div class="container">
-            <h1 class="page-title">News</h1>
+            <h1 class="page-title" data-i18n="news.title">News</h1>
             <div class="md-section-content news-section" data-md="content/news.md"></div>
         </div>
     </main>
 
     <footer class="footer">
         <div class="container footer-container">
-            <p class="copyright">&copy; 2026 He Geng. Built with care.</p>
+            <p class="copyright" data-i18n="footer.copy">&copy; 2026 He Geng. Built with care.</p>
         </div>
     </footer>
 

@@ -126,6 +126,7 @@ img {
     font-weight: 700;
     letter-spacing: -0.01em;
     color: var(--color-text);
+    white-space: nowrap;
 }
 
 .logo:hover {
@@ -157,6 +158,50 @@ img {
     display: none;
 }
 
+/* Nav Actions & Language Switcher */
+.nav-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lang-toggle:hover {
+    border-color: #d4d4d8;
+}
+
+.lang-opt {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 5px 9px;
+    border-radius: 999px;
+    color: var(--color-text-secondary);
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    user-select: none;
+}
+
+.lang-opt.active {
+    background: var(--color-text);
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
 /* Mobile Menu */
 .mobile-menu-btn {
     display: none;
@@ -166,7 +211,8 @@ img {
     background: none;
     border: none;
     cursor: pointer;
-    margin-left: auto;
+    margin-left: 0;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .mobile-menu-btn span {
@@ -966,6 +1012,15 @@ img {
    Responsive
    ======================================== */
 @media (max-width: 768px) {
+    .nav-container {
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    .lang-opt {
+        padding: 6px 10px;
+    }
+
     .nav-links {
         display: none;
         position: absolute;
@@ -1085,8 +1140,8 @@ img {
     }
 
     .profile-links a {
-        min-width: calc(50% - 4px);
-        flex: 0 0 auto;
+        min-width: 80px;
+        flex: 1 1 auto;
     }
 }
 
@@ -1771,6 +1826,10 @@ img {
     .booking-hero-btn {
         width: 100%;
         justify-content: center;
+    }
+
+    .calendar-embed iframe {
+        height: 440px;
     }
 }
 

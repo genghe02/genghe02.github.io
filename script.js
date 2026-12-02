@@ -60,32 +60,67 @@ function markdownToHtml(markdown) {
 }
 
 /* ========================================
-   Markdown Section Loader
+   Markdown Section Loader (Bilingual + Cached)
    ======================================== */
-async function loadMarkdownSections() {
+const mdCache = new Map();
+let currentRenderId = 0;
+
+function resolveMdPath(basePath, lang) {
+    if (lang === "zh" && basePath.endsWith(".md") && !basePath.endsWith("_zh.md")) {
+        return basePath.slice(0, -3) + "_zh.md";
+    }
+    return basePath;
+}
+
+async function fetchMarkdownText(url) {
+    if (mdCache.has(url)) {
+        return mdCache.get(url);
+    }
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    mdCache.set(url, text);
+    return text;
+}
+
+async function loadMarkdownSections(explicitLang) {
     const sections = document.querySelectorAll("[data-md]");
     if (!sections.length) return;
 
+    const lang = explicitLang || (window.SiteI18n ? window.SiteI18n.getLang() : "en");
+    const renderId = ++currentRenderId;
     const isFileProtocol = window.location.protocol === "file:";
     let hasFailure = false;
 
     await Promise.all(
         Array.from(sections).map(async (el) => {
-            const path = el.getAttribute("data-md");
-            if (!path) return;
+            const basePath = el.getAttribute("data-md");
+            if (!basePath) return;
+            const targetPath = resolveMdPath(basePath, lang);
+
             try {
-                const res = await fetch(path);
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                el.innerHTML = markdownToHtml(await res.text());
+                let rawText;
+                try {
+                    rawText = await fetchMarkdownText(targetPath);
+                } catch (err) {
+                    if (targetPath !== basePath) {
+                        rawText = await fetchMarkdownText(basePath);
+                    } else {
+                        throw err;
+                    }
+                }
+                if (renderId !== currentRenderId) return;
+                el.innerHTML = markdownToHtml(rawText);
             } catch (e) {
+                if (renderId !== currentRenderId) return;
                 hasFailure = true;
-                el.innerHTML = `<p>Could not load <code>${path}</code>.</p>`;
+                el.innerHTML = `<p>Could not load <code>${targetPath}</code>.</p>`;
                 console.error(e);
             }
         })
     );
 
-    if (hasFailure && isFileProtocol) {
+    if (hasFailure && isFileProtocol && !document.querySelector(".local-preview-warning")) {
         const w = document.createElement("div");
         w.className = "local-preview-warning";
         w.innerHTML =
@@ -97,8 +132,14 @@ async function loadMarkdownSections() {
 }
 
 /* ========================================
-   Page Init
+   Page Init & Language Change Listener
    ======================================== */
-document.addEventListener("DOMContentLoaded", async () => {
-    await loadMarkdownSections();
+window.addEventListener("site-lang-change", (e) => {
+    loadMarkdownSections(e.detail && e.detail.lang);
 });
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => loadMarkdownSections());
+} else {
+    loadMarkdownSections();
+}

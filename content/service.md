@@ -34,7 +34,7 @@
                     </div>
                     <p class="xp-role">MPhil in Artificial Intelligence</p>
                     <ul class="xp-details">
-                        <li>Advisor: <a href="https://xuminghu.github.io/" target="_blank" rel="noopener noreferrer">Prof. Xuming Hu</a>.</li>
+                        <li>Advisors: <a href="https://xuminghu.github.io/" target="_blank" rel="noopener noreferrer">Prof. Xuming Hu</a> and <a href="https://teacher.bupt.edu.cn/yangcheng" target="_blank" rel="noopener noreferrer">Prof. Cheng Yang</a>.</li>
                         <li>Focus on trustworthy LLMs and code foundation models.</li>
                         <li>Study robustness, safety alignment, and reliable evaluation.</li>
                     </ul>

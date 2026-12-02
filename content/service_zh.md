@@ -10,6 +10,25 @@
                 <div class="xp-content">
                     <div class="xp-header">
                         <h3 class="xp-org">香港科技大学（广州）</h3>
+                        <span class="xp-date">2027.01（即将入学）</span>
+                    </div>
+                    <p class="xp-role">数据科学与分析学域 (DSA Thrust) · 博士研究生 (Ph.D.)</p>
+                    <ul class="xp-details">
+                        <li>研究方向聚焦代码大模型、大模型压缩与大模型可解释性。</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <article class="xp-item">
+            <span class="xp-marker" aria-hidden="true"></span>
+            <div class="xp-card">
+                <div class="xp-logo-slot">
+                    <img src="img/logos/hkust-gz.png" alt="HKUST(GZ) logo">
+                </div>
+                <div class="xp-content">
+                    <div class="xp-header">
+                        <h3 class="xp-org">香港科技大学（广州）</h3>
                         <span class="xp-date">2024.09 - 2026.07</span>
                     </div>
                     <p class="xp-role">人工智能 哲学硕士 (MPhil)</p>

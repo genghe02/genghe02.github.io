@@ -14,6 +14,7 @@
             "nav.schedule": "Schedule",
 
             "profile.name": 'He Geng <span class="profile-name-cn">(耿赫)</span>',
+            "profile.role": "Incoming Ph.D. @ HKUST(GZ)",
             "profile.interestsTitle": "Research Interests",
             "profile.tag1": "Code LLMs",
             "profile.tag2": "LLM Compression",
@@ -47,6 +48,7 @@
             "nav.schedule": "预约交流",
 
             "profile.name": '耿赫 <span class="profile-name-cn">(He Geng)</span>',
+            "profile.role": "港科广 DSA 学域准博士生 (2027.01)",
             "profile.interestsTitle": "研究方向",
             "profile.tag1": "代码大模型",
             "profile.tag2": "大模型压缩",

@@ -34,6 +34,7 @@
                     </div>
                     <p class="xp-role">人工智能 哲学硕士 (MPhil)</p>
                     <ul class="xp-details">
+                        <li>导师：<a href="https://xuminghu.github.io/" target="_blank" rel="noopener noreferrer">胡旭明教授 (Prof. Xuming Hu)</a>。</li>
                         <li>研究方向聚焦可信大语言模型与代码基础模型。</li>
                         <li>围绕模型鲁棒性、安全对齐与可靠评测开展研究。</li>
                     </ul>

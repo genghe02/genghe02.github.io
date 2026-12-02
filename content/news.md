@@ -3,20 +3,6 @@
         <div class="timeline-dot" aria-hidden="true"></div>
         <div class="timeline-card">
             <div class="timeline-meta">
-                <time class="timeline-date">Dec 2026</time>
-                <span class="timeline-tag">Offer</span>
-            </div>
-            <h3 class="timeline-title">Incoming Ph.D. student at HKUST(GZ) DSA Thrust</h3>
-            <p class="timeline-text">
-                I will join the Data Science and Analytics (DSA) Thrust at The Hong Kong University of Science and Technology (Guangzhou) as a Ph.D. student in January 2027, advised by Prof. Zhensu Sun!
-            </p>
-        </div>
-    </article>
-
-    <article class="timeline-item">
-        <div class="timeline-dot" aria-hidden="true"></div>
-        <div class="timeline-card">
-            <div class="timeline-meta">
                 <time class="timeline-date">Aug 2026</time>
                 <span class="timeline-tag">Paper</span>
             </div>

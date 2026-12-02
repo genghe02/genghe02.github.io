@@ -73,20 +73,6 @@
         <div class="timeline-dot" aria-hidden="true"></div>
         <div class="timeline-card">
             <div class="timeline-meta">
-                <time class="timeline-date">Aug 2024</time>
-                <span class="timeline-tag">Milestone</span>
-            </div>
-            <h3 class="timeline-title">Passed IELTS</h3>
-            <p class="timeline-text">
-                I finally passed my IELTS exam after months of preparation😢.
-            </p>
-        </div>
-    </article>
-
-    <article class="timeline-item">
-        <div class="timeline-dot" aria-hidden="true"></div>
-        <div class="timeline-card">
-            <div class="timeline-meta">
                 <time class="timeline-date">Jun 2024</time>
                 <span class="timeline-tag">Award</span>
             </div>

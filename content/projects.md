@@ -6,7 +6,7 @@
         </div>
         <div class="paper-body">
             <h3 class="paper-title">
-                Dense Clinical Contrasts Enhance Medical Knowledge Updating in Large Language Models
+                <a href="https://aclanthology.org/2026.findings-emnlp.1271/" target="_blank" rel="noopener noreferrer">Dense Clinical Contrasts Enhance Medical Knowledge Updating in Large Language Models</a>
             </h3>
             <p class="paper-authors">
                 Yangmin Huang*, Shu Quan*, <strong>Geng He</strong>, Xin Ye, Qianyun Du, Zhiyang He, Jiaxue Hu, Xiaodong Tao
@@ -28,7 +28,7 @@
         </div>
         <div class="paper-body">
             <h3 class="paper-title">
-                A Blind Spot in Alignment: Quantifying Biosecurity Risks in Large Language Models
+                <a href="https://arxiv.org/abs/2608.02684" target="_blank" rel="noopener noreferrer">A Blind Spot in Alignment: Quantifying Biosecurity Risks in Large Language Models</a>
             </h3>
             <p class="paper-authors">
                 Shu Quan, Tianfang Hao, Sitong Fang, <strong>Geng He</strong>, Jiayi Zhou, Boyuan Chen,

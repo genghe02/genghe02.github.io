@@ -4,24 +4,6 @@
         <article class="xp-item">
             <span class="xp-marker" aria-hidden="true"></span>
             <div class="xp-card">
-                <div class="xp-logo-slot">SMU</div>
-                <div class="xp-content">
-                    <div class="xp-header">
-                        <h3 class="xp-org">Singapore Management University</h3>
-                        <span class="xp-date">2026.07 - Present</span>
-                    </div>
-                    <p class="xp-role">Research Engineer</p>
-                    <ul class="xp-details">
-                        <li>Software engineering for the LLM era: API evolution and library migration.</li>
-                        <li>Building benchmarks and tooling for API-shift-aware code models.</li>
-                    </ul>
-                </div>
-            </div>
-        </article>
-
-        <article class="xp-item">
-            <span class="xp-marker" aria-hidden="true"></span>
-            <div class="xp-card">
                 <div class="xp-logo-slot">
                     <img src="img/logos/hkust-gz.png" alt="HKUST(GZ) logo">
                 </div>
@@ -63,6 +45,26 @@
 <section class="experience-timeline-section">
     <h2 class="experience-subtitle">Work Experience</h2>
     <div class="xp-timeline">
+        <article class="xp-item">
+            <span class="xp-marker" aria-hidden="true"></span>
+            <div class="xp-card">
+                <div class="xp-logo-slot">
+                    <img src="img/logos/smu.png" alt="SMU logo">
+                </div>
+                <div class="xp-content">
+                    <div class="xp-header">
+                        <h3 class="xp-org">Singapore Management University</h3>
+                        <span class="xp-date">2026.07 - Present</span>
+                    </div>
+                    <p class="xp-role">Research Engineer</p>
+                    <ul class="xp-details">
+                        <li>Software engineering for the LLM era: API evolution and library migration.</li>
+                        <li>Building benchmarks and tooling for API-shift-aware code models.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
         <article class="xp-item">
             <span class="xp-marker" aria-hidden="true"></span>
             <div class="xp-card">

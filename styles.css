@@ -454,7 +454,12 @@ img {
     font-size: 15px;
     line-height: 1.8;
     color: var(--color-text-secondary);
-    margin-bottom: 4px;
+    margin-bottom: 14px;
+    overflow-wrap: break-word;
+}
+
+.about-panel p:last-child {
+    margin-bottom: 0;
 }
 
 .about-panel li {
@@ -1044,12 +1049,12 @@ img {
     }
 
     .intro {
-        padding: calc(var(--nav-height) + 32px) 0 24px;
+        padding: calc(var(--nav-height) + 20px) 0 24px;
     }
 
     .intro-layout {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 20px;
         max-width: 520px;
         margin: 0 auto;
     }
@@ -1057,6 +1062,8 @@ img {
     .profile-card {
         position: static;
         align-items: center;
+        padding: 26px 22px;
+        border-radius: 12px;
     }
 
     .profile-image-wrap {
@@ -1065,7 +1072,8 @@ img {
     }
 
     .about-panel {
-        padding: 0;
+        padding: 26px 22px;
+        border-radius: 12px;
     }
 
     .awards .container,
@@ -1148,6 +1156,11 @@ img {
 @media (max-width: 480px) {
     .container {
         padding: 0 16px;
+    }
+
+    .profile-card,
+    .about-panel {
+        padding: 22px 18px;
     }
 
     .profile-image-wrap {
@@ -1904,11 +1917,11 @@ img {
 
 @media (max-width: 768px) {
     .page-content {
-        padding: calc(var(--nav-height) + 24px) 0 32px;
+        padding: calc(var(--nav-height) + 20px) 16px 32px;
     }
 
     .page-content > .container {
-        padding: 24px 20px;
+        padding: 24px 18px;
         border-radius: 12px;
     }
 

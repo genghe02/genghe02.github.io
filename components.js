@@ -32,7 +32,7 @@
 
             "misc.title": "Odds and Ends",
             "misc.desc": "Places I have studied, worked, and explored — alongside a pixel-art log of milestones along the way.",
-            "misc.fpTitle": "Footprints",
+            "misc.fpTitle": "Footprints since 2020",
             "misc.globeHint": "Drag to turn",
             "misc.mcTitle": "Life achievements",
             "misc.mcAppBtn": "Open App ↗",
@@ -76,7 +76,7 @@
 
             "misc.title": "足迹与拾遗",
             "misc.desc": "记录求学、科研与旅途走过的城市足迹，以及像 Minecraft 进度一样点亮的人生成就树。",
-            "misc.fpTitle": "城市足迹",
+            "misc.fpTitle": "2020 年以来的足迹",
             "misc.globeHint": "拖拽旋转地球",
             "misc.mcTitle": "人生成就",
             "misc.mcAppBtn": "体验互动版 ↗",

@@ -91,6 +91,7 @@
 
 .fp-dot[data-cat="study"] { background: var(--fp-study); }
 .fp-dot[data-cat="work"]  { background: var(--fp-work); }
+.fp-dot[data-cat="study-work"] { background: linear-gradient(135deg, var(--fp-study) 50%, var(--fp-work) 50%); }
 .fp-dot[data-cat="conf"]  { background: var(--fp-conf); }
 .fp-dot[data-cat="trip"]  { background: var(--fp-trip); }
 
@@ -164,6 +165,7 @@
 
 .g-pin[data-cat="study"] { background: var(--fp-study); }
 .g-pin[data-cat="work"]  { background: var(--fp-work); }
+.g-pin[data-cat="study-work"] { background: linear-gradient(135deg, var(--fp-study) 50%, var(--fp-work) 50%); }
 .g-pin[data-cat="conf"]  { background: var(--fp-conf); }
 .g-pin[data-cat="trip"]  { background: var(--fp-trip); }
 

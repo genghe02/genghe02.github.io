@@ -18,51 +18,55 @@
     const FOOTPRINTS_DATA = [
         {
             id: "singapore",
-            cat: "work",
+            cats: ["work"],
             lat: 1.2966,
             lon: 103.8501,
             year: "2026",
-            countryCode: "SG",
             en: { city: "Singapore", meta: "Singapore · SMU (Research Engineer)" },
             zh: { city: "新加坡", meta: "新加坡 · 新加坡管理大学 (科研工程师)" }
         },
         {
             id: "guangzhou",
-            cat: "study",
+            cats: ["study", "work"],
             lat: 22.8931,
             lon: 113.4795,
             year: "2024 –",
-            countryCode: "CN",
-            en: { city: "Guangzhou", meta: "China · HKUST(GZ) (MPhil & Ph.D.)" },
-            zh: { city: "广州", meta: "中国 · 香港科技大学（广州）(硕博)" }
+            en: { city: "Guangzhou", meta: "China · HKUST(GZ) & iFlytek" },
+            zh: { city: "广州", meta: "中国 · 香港科技大学（广州）& 科大讯飞" }
         },
         {
             id: "shenzhen",
-            cat: "work",
+            cats: ["work"],
             lat: 22.5431,
             lon: 114.0579,
             year: "2023 – 2025",
-            countryCode: "CN",
             en: { city: "Shenzhen", meta: "China · CUHK-Shenzhen & OPPO" },
             zh: { city: "深圳", meta: "中国 · 香港中文大学（深圳）& OPPO" }
         },
         {
             id: "hongkong",
-            cat: "trip",
+            cats: ["trip"],
             lat: 22.3193,
             lon: 114.1694,
             year: "2024 – 2026",
-            countryCode: "HK",
-            en: { city: "Hong Kong", meta: "China · Visiting & Exploring" },
-            zh: { city: "香港", meta: "中国 · 访学与城市漫步" }
+            en: { city: "Hong Kong", meta: "China · Traveling" },
+            zh: { city: "香港", meta: "中国 · 旅行" }
+        },
+        {
+            id: "macau",
+            cats: ["trip"],
+            lat: 22.1987,
+            lon: 113.5439,
+            year: "2024 – 2026",
+            en: { city: "Macau", meta: "China · Traveling" },
+            zh: { city: "澳门", meta: "中国 · 旅行" }
         },
         {
             id: "karamay",
-            cat: "study",
+            cats: ["study"],
             lat: 45.5799,
             lon: 84.8892,
             year: "2020 – 2024",
-            countryCode: "CN",
             en: { city: "Karamay", meta: "China · CUPK (B.Eng.)" },
             zh: { city: "克拉玛依", meta: "中国 · 中国石油大学（北京）克拉玛依校区" }
         }
@@ -590,7 +594,14 @@
 
     function getFilteredPlaces() {
         if (currentFilter === "all") return FOOTPRINTS_DATA;
-        return FOOTPRINTS_DATA.filter((p) => p.cat === currentFilter);
+        return FOOTPRINTS_DATA.filter((p) => p.cats.includes(currentFilter));
+    }
+
+    function resolvePlaceDotCat(place) {
+        if (currentFilter !== "all" && place.cats.includes(currentFilter)) {
+            return currentFilter;
+        }
+        return place.cats.join("-");
     }
 
     let markerEls = new Map();
@@ -610,7 +621,8 @@
             btn.className = "g-marker" + (place.id === activePlaceId ? " active" : "");
             btn.dataset.id = place.id;
             const copy = place[lang] || place.en;
-            btn.innerHTML = `<span class="g-pin" data-cat="${place.cat}"></span><span class="g-label">${copy.city}</span>`;
+            const dotCat = resolvePlaceDotCat(place);
+            btn.innerHTML = `<span class="g-pin" data-cat="${dotCat}"></span><span class="g-label">${copy.city}</span>`;
             btn.addEventListener("click", () => selectPlace(place.id, true));
             container.appendChild(btn);
             markerEls.set(place.id, btn);
@@ -708,20 +720,27 @@
     }
 
     function renderFootprintsUI(lang) {
+        const places = getFilteredPlaces();
+
         // Summary count
         const summaryEl = document.getElementById("fpSummary");
         if (summaryEl) {
-            const uniqueRegions = new Set(FOOTPRINTS_DATA.map((p) => p.countryCode)).size;
-            summaryEl.textContent = lang === "zh"
-                ? `${FOOTPRINTS_DATA.length} 座城市 · ${uniqueRegions} 个国家与地区`
-                : `${FOOTPRINTS_DATA.length} places · ${uniqueRegions} countries & regions`;
+            if (currentFilter === "all") {
+                summaryEl.textContent = lang === "zh"
+                    ? `已点亮 ${FOOTPRINTS_DATA.length} 座城市`
+                    : `${FOOTPRINTS_DATA.length} places`;
+            } else {
+                summaryEl.textContent = lang === "zh"
+                    ? `${places.length} / ${FOOTPRINTS_DATA.length} 座城市`
+                    : `${places.length} of ${FOOTPRINTS_DATA.length} places`;
+            }
         }
 
         // Category filter buttons (auto-show categories that have >= 1 item)
         const filtersEl = document.getElementById("fpFilters");
         if (filtersEl) {
             const availableCats = ["all", ...["conf", "study", "work", "trip"].filter(
-                (c) => FOOTPRINTS_DATA.some((p) => p.cat === c)
+                (c) => FOOTPRINTS_DATA.some((p) => p.cats.includes(c))
             )];
             filtersEl.innerHTML = availableCats.map((cat) => {
                 const label = CATEGORY_META[cat][lang] || CATEGORY_META[cat].en;
@@ -749,14 +768,14 @@
 
         // Places list
         const placesEl = document.getElementById("fpPlaces");
-        const places = getFilteredPlaces();
         if (placesEl) {
             placesEl.innerHTML = places.map((p) => {
                 const copy = p[lang] || p.en;
                 const activeCls = p.id === activePlaceId ? " active" : "";
+                const dotCat = resolvePlaceDotCat(p);
                 return `<li class="fp-place-item">
                     <button type="button" class="fp-place-btn${activeCls}" data-id="${p.id}">
-                        <span class="fp-dot" data-cat="${p.cat}"></span>
+                        <span class="fp-dot" data-cat="${dotCat}"></span>
                         <span class="fp-place-main">
                             <span class="fp-place-city">${copy.city}</span>
                             <span class="fp-place-meta">${copy.meta}</span>

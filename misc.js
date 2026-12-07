@@ -35,6 +35,15 @@
             zh: { city: "广州", meta: "中国 · 香港科技大学（广州）& 科大讯飞" }
         },
         {
+            id: "beijing",
+            cats: ["trip"],
+            lat: 39.9042,
+            lon: 116.4074,
+            year: "2025",
+            en: { city: "Beijing", meta: "China · Traveling" },
+            zh: { city: "北京", meta: "中国 · 旅行" }
+        },
+        {
             id: "hongkong",
             cats: ["trip"],
             lat: 22.3193,

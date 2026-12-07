@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misc - He's Homepage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="misc.css?v=3">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" data-i18n="nav.logo">He's Homepage</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" data-i18n="nav.about">About</a></li>
+                <li><a href="news.html" data-i18n="nav.news">News</a></li>
+                <li><a href="papers.html" data-i18n="nav.papers">Publications</a></li>
+                <li><a href="experience.html" data-i18n="nav.experience">Experience</a></li>
+                <li><a href="misc.html" data-i18n="nav.misc">Misc</a></li>
+                <li><a href="schedule.html" data-i18n="nav.schedule">Schedule</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language / 切换语言">
+                    <span class="lang-opt active" data-lang-opt="en">EN</span>
+                    <span class="lang-opt" data-lang-opt="zh">中文</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div class="container misc-container">
+            <h1 class="page-title" data-i18n="misc.title">Odds and Ends</h1>
+            <p class="page-description" data-i18n="misc.desc">
+                Places I have studied, worked, and explored — alongside a pixel-art log of milestones along the way.
+            </p>
+
+            <!-- Section 1: Footprints (3D Interactive Globe + Filtered City List) -->
+            <section class="fp-section" aria-labelledby="fpHeading">
+                <div class="fp-head">
+                    <div class="fp-head-left">
+                        <h2 class="fp-title" id="fpHeading" data-i18n="misc.fpTitle">Footprints</h2>
+                        <p class="fp-sub" id="fpSummary"></p>
+                    </div>
+                    <div class="fp-filters" id="fpFilters" role="tablist" aria-label="Footprint categories"></div>
+                </div>
+
+                <div class="fp-grid">
+                    <div class="globe-stage" id="globeStage">
+                        <canvas class="globe-canvas" id="globeCanvas"></canvas>
+                        <div class="globe-markers" id="globeMarkers"></div>
+                        <span class="globe-hint" data-i18n="misc.globeHint">Drag to turn</span>
+                        <div class="globe-zoom">
+                            <button type="button" class="globe-zoom-btn" id="globeZoomIn" aria-label="Zoom in">+</button>
+                            <button type="button" class="globe-zoom-btn" id="globeZoomOut" aria-label="Zoom out" disabled>&minus;</button>
+                        </div>
+                    </div>
+
+                    <ul class="fp-places" id="fpPlaces"></ul>
+                </div>
+            </section>
+
+            <!-- Section 2: Minecraft Advancement Board (Life Achievements) -->
+            <section class="mc-section" aria-labelledby="mcHeading">
+                <div class="mc-panel">
+                    <header class="mc-head">
+                        <div class="mc-badge-icon" aria-hidden="true" id="mcHeaderPickaxe"></div>
+                        <div class="mc-head-text">
+                            <h2 class="mc-title" id="mcHeading" data-i18n="misc.mcTitle">Life achievements</h2>
+                            <p class="mc-sub" id="mcSummary"></p>
+                        </div>
+                        <a class="mc-app-btn" href="https://genghe02.github.io/life-achievements/" target="_blank" rel="noopener noreferrer" data-i18n="misc.mcAppBtn">
+                            Open App ↗
+                        </a>
+                    </header>
+
+                    <div class="mc-xp">
+                        <div class="mc-xp-level" id="mcLevelNum">6</div>
+                        <div class="mc-xp-track" aria-hidden="true">
+                            <div class="mc-xp-fill" id="mcXpFill" style="width: 72%;"></div>
+                        </div>
+                        <div class="mc-xp-meta">
+                            <span id="mcLevelLabel">Level 6</span>
+                            <span id="mcXpLabel">430 / 600 XP</span>
+                        </div>
+                    </div>
+
+                    <ul class="mc-tree" id="mcMainTree"></ul>
+
+                    <div class="mc-divider"></div>
+                    <h3 class="mc-side-heading" data-i18n="misc.mcSideTitle">Side quests</h3>
+                    <ul class="mc-side-list" id="mcSideList"></ul>
+                </div>
+            </section>
+
+            <p class="misc-closing" data-i18n="misc.closingNote">
+                More footprints and side quests will unlock along the journey.
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <p class="copyright" data-i18n="footer.copy">&copy; 2026 He Geng. Built with care.</p>
+        </div>
+    </footer>
+
+    <script src="components.js?v=3"></script>
+    <script src="misc.js?v=3"></script>
+</body>
+</html>

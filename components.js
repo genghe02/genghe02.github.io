@@ -11,6 +11,7 @@
             "nav.news": "News",
             "nav.papers": "Publications",
             "nav.experience": "Experience",
+            "nav.misc": "Misc",
             "nav.schedule": "Schedule",
 
             "profile.name": 'He Geng <span class="profile-name-cn">(耿赫)</span>',
@@ -29,6 +30,15 @@
             "exp.title": "Experience",
             "exp.awardsTitle": "Awards (Selected)",
 
+            "misc.title": "Odds and Ends",
+            "misc.desc": "Places I have studied, worked, and explored — alongside a pixel-art log of milestones along the way.",
+            "misc.fpTitle": "Footprints",
+            "misc.globeHint": "Drag to turn",
+            "misc.mcTitle": "Life achievements",
+            "misc.mcAppBtn": "Open App ↗",
+            "misc.mcSideTitle": "Side quests",
+            "misc.closingNote": "More footprints and side quests will unlock along the journey.",
+
             "sched.title": "Schedule a Meeting",
             "sched.desc": "Happy to discuss research, collaborations, or just chat over coffee. Pick a time that works for you below.",
             "sched.bookTitle": "Book a 1:1 with me",
@@ -45,6 +55,7 @@
             "nav.news": "最新动态",
             "nav.papers": "发表论文",
             "nav.experience": "教育与经历",
+            "nav.misc": "杂记",
             "nav.schedule": "预约交流",
 
             "profile.name": '耿赫 <span class="profile-name-cn">(He Geng)</span>',
@@ -63,6 +74,15 @@
             "exp.title": "教育与经历",
             "exp.awardsTitle": "主要荣誉与奖项",
 
+            "misc.title": "足迹与拾遗",
+            "misc.desc": "记录求学、科研与旅途走过的城市足迹，以及像 Minecraft 进度一样点亮的人生成就树。",
+            "misc.fpTitle": "城市足迹",
+            "misc.globeHint": "拖拽旋转地球",
+            "misc.mcTitle": "人生成就",
+            "misc.mcAppBtn": "体验互动版 ↗",
+            "misc.mcSideTitle": "支线任务",
+            "misc.closingNote": "旅途仍在继续，更多足迹与支线成就持续解锁中。",
+
             "sched.title": "预约交流",
             "sched.desc": "欢迎探讨学术研究、科研合作，或约一杯咖啡轻松交流。可在下方选择方便的时间。",
             "sched.bookTitle": "预约 1 对 1 交流",
@@ -80,6 +100,7 @@
         "news.html": { en: "News - He's Homepage", zh: "最新动态 - 耿赫的主页" },
         "papers.html": { en: "Publications - He's Homepage", zh: "发表论文 - 耿赫的主页" },
         "experience.html": { en: "Experience - He's Homepage", zh: "教育与经历 - 耿赫的主页" },
+        "misc.html": { en: "Misc - He's Homepage", zh: "杂记 - 耿赫的主页" },
         "schedule.html": { en: "Schedule - He's Homepage", zh: "预约交流 - 耿赫的主页" }
     };
 

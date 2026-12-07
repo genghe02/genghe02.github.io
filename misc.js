@@ -35,15 +35,6 @@
             zh: { city: "广州", meta: "中国 · 香港科技大学（广州）& 科大讯飞" }
         },
         {
-            id: "shenzhen",
-            cats: ["work"],
-            lat: 22.5431,
-            lon: 114.0579,
-            year: "2023 – 2025",
-            en: { city: "Shenzhen", meta: "China · CUHK-Shenzhen & OPPO" },
-            zh: { city: "深圳", meta: "中国 · 香港中文大学（深圳）& OPPO" }
-        },
-        {
             id: "hongkong",
             cats: ["trip"],
             lat: 22.3193,
@@ -60,6 +51,33 @@
             year: "2024 – 2026",
             en: { city: "Macau", meta: "China · Traveling" },
             zh: { city: "澳门", meta: "中国 · 旅行" }
+        },
+        {
+            id: "ili",
+            cats: ["trip"],
+            lat: 43.9169,
+            lon: 81.3242,
+            year: "2024",
+            en: { city: "Ili", meta: "China · Sayram Lake · Traveling" },
+            zh: { city: "伊犁", meta: "中国 · 赛里木湖 · 旅行" }
+        },
+        {
+            id: "shenzhen",
+            cats: ["work"],
+            lat: 22.5431,
+            lon: 114.0579,
+            year: "2023 – 2025",
+            en: { city: "Shenzhen", meta: "China · CUHK-Shenzhen & OPPO" },
+            zh: { city: "深圳", meta: "中国 · 香港中文大学（深圳）& OPPO" }
+        },
+        {
+            id: "kunming",
+            cats: ["trip"],
+            lat: 25.0389,
+            lon: 102.7183,
+            year: "2023",
+            en: { city: "Kunming", meta: "China · Traveling" },
+            zh: { city: "昆明", meta: "中国 · 旅行" }
         },
         {
             id: "karamay",

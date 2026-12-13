@@ -49,7 +49,16 @@ import { PUBLICATIONS } from '../data/publications';
         <button type="button" class="filter-chip" data-filter="2025">2025</button>
       </div>
     </header>
+  </div>
 
+  <div class="arch-datum sub-datum" aria-hidden="true">
+    <div class="arch-nodes">
+      <span class="arch-coord-l">01 // ARCHIVE</span>
+      <span class="arch-coord-r">ACL · EMNLP · COLM</span>
+    </div>
+  </div>
+
+  <div class="shell">
     <section class="pubs-list reveal reveal-d1" id="pubsList">
       {PUBLICATIONS.map((paper) => <PublicationCard paper={paper} />)}
     </section>

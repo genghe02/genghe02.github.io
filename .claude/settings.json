@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "WebFetch(domain:melvin-king.github.io)"
-    ]
-  }
-}

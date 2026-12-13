@@ -1,0 +1,278 @@
+---
+import type { Publication } from '../data/publications';
+
+interface Props {
+  paper: Publication;
+  compact?: boolean;
+}
+
+const { paper, compact = false } = Astro.props;
+---
+
+<article
+  class="bento-card bento-lift pub-card"
+  data-year={paper.year}
+  data-first={paper.isFirstAuthor ? 'true' : 'false'}
+  data-topics={paper.topics.join(',')}
+>
+  <div class="pub-layout">
+    <a href={paper.paperUrl} target="_blank" rel="noopener noreferrer" class="pub-thumb" aria-label={paper.title}>
+      <img src={paper.image} alt={paper.title} loading="lazy" />
+    </a>
+
+    <div class="pub-content">
+      <div class="pub-badges">
+        <span class={`venue-pill ${paper.venueTier}`}>{paper.venue}</span>
+        {paper.isFirstAuthor && (
+          <span class="first-pill">
+            <span class="i18n-en">First Author</span>
+            <span class="i18n-zh">第一作者</span>
+          </span>
+        )}
+        <span class="highlight-pill">
+          <span class="i18n-en">{paper.highlightEn}</span>
+          <span class="i18n-zh">{paper.highlightZh}</span>
+        </span>
+      </div>
+
+      <h3 class="pub-title">
+        <a href={paper.paperUrl} target="_blank" rel="noopener noreferrer">{paper.title}</a>
+      </h3>
+
+      <p class="pub-authors">
+        {paper.authors.map((a, idx) => (
+          <>
+            {a.isSelf ? <strong class="self-author">{a.name}</strong> : <span>{a.name}</span>}
+            {a.equal ? '*' : ''}
+            {idx < paper.authors.length - 1 ? ', ' : ''}
+          </>
+        ))}
+        {paper.hasEqualNote && (
+          <em class="equal-note">
+            <span class="i18n-en"> (* equal contribution)</span>
+            <span class="i18n-zh"> (* 共同一作)</span>
+          </em>
+        )}
+      </p>
+
+      {!compact && (
+        <p class="pub-desc">
+          <span class="i18n-en">{paper.descEn}</span>
+          <span class="i18n-zh">{paper.descZh}</span>
+        </p>
+      )}
+
+      <div class="pub-actions">
+        <a href={paper.paperUrl} target="_blank" rel="noopener noreferrer" class="pub-action-btn primary-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="i18n-en">Paper ↗</span>
+          <span class="i18n-zh">论文原文 ↗</span>
+        </a>
+
+        <button type="button" class="pub-action-btn" data-bib-toggle={paper.id}>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>BibTeX</span>
+        </button>
+
+        <button type="button" class="pub-action-btn" data-bib-copy={paper.bibtex}>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="i18n-en">Copy Cite</span>
+          <span class="i18n-zh">复制引用</span>
+        </button>
+      </div>
+
+      <div class="bib-drawer" id={`bib-${paper.id}`}>
+        <pre><code>{paper.bibtex}</code></pre>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .pub-card {
+    padding: 20px;
+  }
+
+  .pub-layout {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .pub-thumb {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    display: block;
+  }
+
+  .pub-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.38s var(--ease-spring);
+  }
+
+  .pub-card:hover .pub-thumb img {
+    transform: scale(1.035);
+  }
+
+  .pub-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+
+  .venue-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  .venue-pill.findings {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+
+  .first-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+
+  .highlight-pill {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+
+  .pub-title {
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.38;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+
+  .pub-title a:hover {
+    color: var(--accent);
+  }
+
+  .pub-authors {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin-bottom: 9px;
+  }
+
+  .self-author {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-border);
+    text-underline-offset: 3px;
+  }
+
+  .equal-note {
+    font-style: normal;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  .pub-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    margin-bottom: 12px;
+  }
+
+  .pub-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pub-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .pub-action-btn:hover {
+    color: var(--ink);
+    border-color: var(--border-hover);
+    background: var(--surface-3);
+  }
+
+  .pub-action-btn.primary-link {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .bib-drawer {
+    display: none;
+    margin-top: 12px;
+    border-radius: 10px;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    padding: 12px 14px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+
+  .bib-drawer.open {
+    display: block;
+  }
+
+  .bib-drawer pre {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  @media (max-width: 680px) {
+    .pub-card {
+      padding: 16px;
+    }
+
+    .pub-layout {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .pub-thumb {
+      max-width: 280px;
+    }
+  }
+</style>

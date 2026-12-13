@@ -1,0 +1,1094 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import VisitorMap from '../components/VisitorMap.astro';
+import { PROFILE, RESEARCH_PILLARS, NEWS_ITEMS, HOME_LIMITS } from '../data/profile';
+import { PUBLICATIONS } from '../data/publications';
+import { EDUCATION, WORK_EXPERIENCE, AWARDS, ACADEMIC_SERVICE } from '../data/experience';
+
+const selectedPubs = PUBLICATIONS.filter((p) => p.selected);
+const recentNews = NEWS_ITEMS.slice(0, HOME_LIMITS.news);
+const recentEdu = EDUCATION.slice(0, HOME_LIMITS.education);
+const recentWork = WORK_EXPERIENCE.slice(0, HOME_LIMITS.workExperience);
+const selectedAwards = AWARDS.slice(0, HOME_LIMITS.awards);
+---
+
+<BaseLayout
+  titleEn="He Geng (耿赫) — AI Researcher"
+  titleZh="耿赫 (He Geng) — 个人学术主页"
+  activeNav="home"
+>
+  <div class="shell home-wrap">
+    <!-- ==================== BENTO HERO GRID ==================== -->
+    <section class="bento-grid reveal" aria-label="Profile Overview">
+      <!-- Tile 1: Main Bio Card (8 cols) -->
+      <article class="bento-card hero-card">
+        <div class="status-row">
+          <span class="status-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="i18n-en">{PROFILE.statusBadge.en}</span>
+            <span class="i18n-zh">{PROFILE.statusBadge.zh}</span>
+          </span>
+        </div>
+
+        <div class="hero-identity">
+          <div class="avatar-ring">
+            <img src={PROFILE.portrait} alt="He Geng portrait" class="avatar-img" />
+          </div>
+          <div class="identity-text">
+            <h1 class="hero-name">
+              <span class="i18n-en">He Geng <span class="name-sub">耿赫</span></span>
+              <span class="i18n-zh">耿赫 <span class="name-sub">He Geng</span></span>
+            </h1>
+            <p class="hero-role">
+              <span class="i18n-en">{PROFILE.currentRole.en}</span>
+              <span class="i18n-zh">{PROFILE.currentRole.zh}</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-bio prose-links">
+          <div class="i18n-en">
+            {PROFILE.bioParagraphs.en.map((p) => <p set:html={p} />)}
+          </div>
+          <div class="i18n-zh">
+            {PROFILE.bioParagraphs.zh.map((p) => <p set:html={p} />)}
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href={`mailto:${PROFILE.email}`} class="btn-pill primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Email</span>
+          </a>
+          <a href={PROFILE.scholar} target="_blank" rel="noopener noreferrer" class="btn-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+            <span class="i18n-en">Google Scholar</span>
+            <span class="i18n-zh">谷歌学术</span>
+          </a>
+          <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" class="btn-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="/schedule/" class="btn-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="i18n-en">Book 1:1</span>
+            <span class="i18n-zh">预约交流</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Tile 2: Research Pillars Bento Card (4 cols) -->
+      <aside class="bento-card focus-card">
+        <div class="tile-header">
+          <span class="tile-eyebrow">
+            <span class="i18n-en">RESEARCH FOCUS</span>
+            <span class="i18n-zh">核心研究方向</span>
+          </span>
+          <span class="tile-count">03</span>
+        </div>
+
+        <div class="pillar-stack">
+          {RESEARCH_PILLARS.map((pillar) => (
+            <div class="pillar-item">
+              <div class="pillar-top">
+                <span class="pillar-idx">{pillar.index}</span>
+                <h2 class="pillar-title">
+                  <span class="i18n-en">{pillar.en.title}</span>
+                  <span class="i18n-zh">{pillar.zh.title}</span>
+                </h2>
+              </div>
+              <p class="pillar-desc">
+                <span class="i18n-en">{pillar.en.desc}</span>
+                <span class="i18n-zh">{pillar.zh.desc}</span>
+              </p>
+              <div class="pillar-tags">
+                {pillar.en.tags.map((t, i) => (
+                  <span class="mini-tag">
+                    <span class="i18n-en">{t}</span>
+                    <span class="i18n-zh">{pillar.zh.tags[i]}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </aside>
+
+      <!-- Tile 3: Academic Trajectory & Service Snapshot (5 cols) -->
+      <article class="bento-card trajectory-card reveal reveal-d1">
+        <div class="tile-header">
+          <span class="tile-eyebrow">
+            <span class="i18n-en">TRAJECTORY & SERVICE</span>
+            <span class="i18n-zh">学术轨迹与服务</span>
+          </span>
+          <a href="/misc/" class="mini-link">
+            <span class="i18n-en">3D Footprints →</span>
+            <span class="i18n-zh">3D 足迹地图 →</span>
+          </a>
+        </div>
+
+        <div class="traj-list">
+          <div class="traj-row active">
+            <div class="mini-logo"><img src="/img/logos/hkust-gz.png" alt="HKUST(GZ)" /></div>
+            <div class="traj-info">
+              <strong>
+                <span class="i18n-en">HKUST(GZ) · DSA Thrust</span>
+                <span class="i18n-zh">香港科技大学（广州）· DSA 学域</span>
+              </strong>
+              <span>
+                <span class="i18n-en">Ph.D. Student · w/ Prof. Zhensu Sun</span>
+                <span class="i18n-zh">博士研究生 · 师从孙振俗教授</span>
+              </span>
+            </div>
+            <time>2027.01</time>
+          </div>
+
+          <div class="traj-row">
+            <div class="mini-logo"><img src="/img/logos/smu.png" alt="SMU" /></div>
+            <div class="traj-info">
+              <strong>Singapore Management Univ.</strong>
+              <span>
+                <span class="i18n-en">Research Engineer</span>
+                <span class="i18n-zh">科研工程师 (Research Engineer)</span>
+              </span>
+            </div>
+            <time>2026</time>
+          </div>
+
+          <div class="traj-row">
+            <div class="mini-logo"><img src="/img/logos/hkust-gz.png" alt="HKUST(GZ)" /></div>
+            <div class="traj-info">
+              <strong>
+                <span class="i18n-en">HKUST(GZ) · AI Thrust</span>
+                <span class="i18n-zh">香港科技大学（广州）· AI 学域</span>
+              </strong>
+              <span>
+                <span class="i18n-en">MPhil in Artificial Intelligence</span>
+                <span class="i18n-zh">人工智能哲学硕士 (MPhil)</span>
+              </span>
+            </div>
+            <time>2024–26</time>
+          </div>
+        </div>
+
+        <div class="service-strip">
+          {ACADEMIC_SERVICE.map((s) => (
+            <div class="service-chip">
+              <span class="service-role">
+                <span class="i18n-en">{s.roleEn}</span>
+                <span class="i18n-zh">{s.roleZh}</span>
+              </span>
+              <span class="service-detail">
+                <span class="i18n-en">{s.detailEn}</span>
+                <span class="i18n-zh">{s.detailZh}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <!-- Tile 4: Recent News Feed (7 cols) -->
+      <article class="bento-card news-card reveal reveal-d1">
+        <div class="tile-header">
+          <span class="tile-eyebrow">
+            <span class="i18n-en">RECENT NEWS</span>
+            <span class="i18n-zh">最新动态</span>
+          </span>
+          <a href="/news/" class="mini-link">
+            <span class="i18n-en">View all {NEWS_ITEMS.length} →</span>
+            <span class="i18n-zh">全部 {NEWS_ITEMS.length} 条动态 →</span>
+          </a>
+        </div>
+
+        <ul class="news-feed">
+          {recentNews.map((item) => (
+            <li class="news-row">
+              <time class="news-date">
+                <span class="i18n-en">{item.dateEn}</span>
+                <span class="i18n-zh">{item.dateZh}</span>
+              </time>
+              <span class={`news-badge ${item.type}`}>
+                <span class="i18n-en">{item.tagEn}</span>
+                <span class="i18n-zh">{item.tagZh}</span>
+              </span>
+              <div class="news-body">
+                {item.href ? (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" class="news-title link">
+                    <span class="i18n-en">{item.titleEn} ↗</span>
+                    <span class="i18n-zh">{item.titleZh} ↗</span>
+                  </a>
+                ) : (
+                  <span class="news-title">
+                    <span class="i18n-en">{item.titleEn}</span>
+                    <span class="i18n-zh">{item.titleZh}</span>
+                  </span>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </section>
+
+    <!-- ==================== SELECTED PUBLICATIONS ==================== -->
+    <section class="home-section reveal reveal-d2" aria-labelledby="selectedPubsHeading">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">
+            <span class="i18n-en">SELECTED RESEARCH</span>
+            <span class="i18n-zh">代表性论文</span>
+          </span>
+          <h2 class="sec-title" id="selectedPubsHeading">
+            <span class="i18n-en">Selected Publications</span>
+            <span class="i18n-zh">代表性学术发表</span>
+          </h2>
+        </div>
+        <a href="/publications/" class="sec-more">
+          <span class="i18n-en">View all {PUBLICATIONS.length} papers →</span>
+          <span class="i18n-zh">查看全部 {PUBLICATIONS.length} 篇论文 →</span>
+        </a>
+      </div>
+
+      <div class="pubs-stack">
+        {selectedPubs.map((paper) => <PublicationCard paper={paper} />)}
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & HONORS BENTO ==================== -->
+    <section class="home-section reveal reveal-d3" aria-labelledby="expHeading">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">
+            <span class="i18n-en">BACKGROUND & HONORS</span>
+            <span class="i18n-zh">履历与荣誉</span>
+          </span>
+          <h2 class="sec-title" id="expHeading">
+            <span class="i18n-en">Experience & Selected Awards</span>
+            <span class="i18n-zh">教育科研经历与主要荣誉</span>
+          </h2>
+        </div>
+        <a href="/experience/" class="sec-more">
+          <span class="i18n-en">Full CV & all {AWARDS.length} honors →</span>
+          <span class="i18n-zh">查看完整履历与全部 {AWARDS.length} 项荣誉 →</span>
+        </a>
+      </div>
+
+      <div class="exp-bento-grid">
+        <!-- Row 1 Left: Education (Equal Height) -->
+        <article class="bento-card exp-panel">
+          <h3 class="panel-heading">
+            <span class="i18n-en">Education</span>
+            <span class="i18n-zh">教育背景</span>
+          </h3>
+          <div class="xp-list">
+            {recentEdu.map((item) => (
+              <div class={`xp-row ${item.highlight ? 'featured' : ''}`}>
+                <div class="xp-logo"><img src={item.logo} alt={item.shortOrgEn} /></div>
+                <div class="xp-main">
+                  <div class="xp-top">
+                    <h4 class="xp-org">
+                      <span class="i18n-en">{item.orgEn}</span>
+                      <span class="i18n-zh">{item.orgZh}</span>
+                    </h4>
+                    <time class="xp-date">
+                      <span class="i18n-en">{item.dateEn}</span>
+                      <span class="i18n-zh">{item.dateZh}</span>
+                    </time>
+                  </div>
+                  <p class="xp-role">
+                    <span class="i18n-en">{item.roleEn}</span>
+                    <span class="i18n-zh">{item.roleZh}</span>
+                  </p>
+                  <ul class="xp-bullets prose-links i18n-en">
+                    {item.bulletsEn.map((b) => <li set:html={b} />)}
+                  </ul>
+                  <ul class="xp-bullets prose-links i18n-zh">
+                    {item.bulletsZh.map((b) => <li set:html={b} />)}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+          {EDUCATION.length > recentEdu.length && (
+            <a href="/experience/#education" class="panel-more">
+              <span class="i18n-en">View all {EDUCATION.length} degrees →</span>
+              <span class="i18n-zh">查看全部 {EDUCATION.length} 段教育经历 →</span>
+            </a>
+          )}
+        </article>
+
+        <!-- Row 1 Right: Top-N Work Experience (Equal Height) -->
+        <article class="bento-card exp-panel">
+          <h3 class="panel-heading">
+            <span class="i18n-en">Recent Research & Industry Experience</span>
+            <span class="i18n-zh">近期科研与产业实习经历</span>
+          </h3>
+          <div class="xp-list">
+            {recentWork.map((item) => (
+              <div class={`xp-row ${item.highlight ? 'featured' : ''}`}>
+                <div class="xp-logo"><img src={item.logo} alt={item.shortOrgEn} /></div>
+                <div class="xp-main">
+                  <div class="xp-top">
+                    <h4 class="xp-org">
+                      <span class="i18n-en">{item.orgEn}</span>
+                      <span class="i18n-zh">{item.orgZh}</span>
+                    </h4>
+                    <time class="xp-date">
+                      <span class="i18n-en">{item.dateEn}</span>
+                      <span class="i18n-zh">{item.dateZh}</span>
+                    </time>
+                  </div>
+                  <p class="xp-role">
+                    <span class="i18n-en">{item.roleEn}</span>
+                    <span class="i18n-zh">{item.roleZh}</span>
+                  </p>
+                  <ul class="xp-bullets prose-links i18n-en">
+                    {item.bulletsEn.map((b) => <li set:html={b} />)}
+                  </ul>
+                  <ul class="xp-bullets prose-links i18n-zh">
+                    {item.bulletsZh.map((b) => <li set:html={b} />)}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+          <a href="/experience/#work" class="panel-more">
+            <span class="i18n-en">View all {WORK_EXPERIENCE.length} research & industry roles →</span>
+            <span class="i18n-zh">查看全部 {WORK_EXPERIENCE.length} 段科研与实习经历 →</span>
+          </a>
+        </article>
+
+        <!-- Row 2 Full Width: Top-N Selected Honors in Symmetric 2-Col Bento Grid -->
+        <aside class="bento-card exp-panel awards-panel-wide">
+          <div class="panel-head-flex">
+            <h3 class="panel-heading no-border">
+              <span class="i18n-en">Selected Honors & Scholarships</span>
+              <span class="i18n-zh">主要奖学金与竞赛荣誉</span>
+            </h3>
+            <a href="/experience/#awards" class="mini-link">
+              <span class="i18n-en">View all {AWARDS.length} honors →</span>
+              <span class="i18n-zh">全部 {AWARDS.length} 项荣誉 →</span>
+            </a>
+          </div>
+
+          <ul class="awards-grid-2col">
+            {selectedAwards.map((a) => (
+              <li class={`award-row ${a.tier}`}>
+                <time class="award-yr">{a.year}</time>
+                <span class="award-name">
+                  <span class="i18n-en">{a.titleEn}</span>
+                  <span class="i18n-zh">{a.titleZh}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== GLOBAL VISITORS WORLD MAP ==================== -->
+    <VisitorMap />
+  </div>
+</BaseLayout>
+
+<style>
+  .home-wrap {
+    padding-top: 26px;
+  }
+
+  /* 12-Column Bento Grid */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .hero-card {
+    grid-column: span 8;
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .focus-card {
+    grid-column: span 4;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trajectory-card {
+    grid-column: span 5;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .news-card {
+    grid-column: span 7;
+    padding: 22px 24px;
+  }
+
+  /* Status Badge */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 0 3px var(--emerald-soft);
+    animation: pulseRing 2.4s infinite ease-in-out;
+  }
+
+  @keyframes pulseRing {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.88); }
+  }
+
+  /* Hero Identity */
+  .hero-identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .avatar-ring {
+    width: 84px;
+    height: 84px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1.5px solid var(--border-hover);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+  }
+
+  .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.2vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .name-sub {
+    font-size: 0.68em;
+    font-weight: 500;
+    color: var(--ink-3);
+    margin-left: 4px;
+  }
+
+  .hero-role {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-2);
+    margin-top: 4px;
+  }
+
+  .hero-bio p {
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: var(--ink-2);
+    margin-bottom: 10px;
+  }
+
+  .hero-bio p:last-child {
+    margin-bottom: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  /* Tile Headers */
+  .tile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .tile-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+  }
+
+  .tile-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    color: var(--ink-3);
+  }
+
+  .mini-link {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .mini-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Research Pillars */
+  .pillar-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .pillar-item {
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .pillar-item:hover {
+    border-color: var(--accent-border);
+    transform: translateX(2px);
+  }
+
+  .pillar-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .pillar-idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  .pillar-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pillar-desc {
+    font-size: 12.5px;
+    line-height: 1.52;
+    color: var(--ink-2);
+    margin-bottom: 8px;
+  }
+
+  .pillar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .mini-tag {
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink-3);
+  }
+
+  /* Trajectory Tile */
+  .traj-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .traj-row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  .traj-row.active {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .mini-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .mini-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .traj-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .traj-info strong {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--ink);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .traj-info span {
+    font-size: 11.5px;
+    color: var(--ink-2);
+    line-height: 1.35;
+  }
+
+  .traj-row time {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .service-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .service-chip {
+    padding: 9px 11px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .service-role {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+
+  .service-detail {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  /* News Feed */
+  .news-feed {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .news-row {
+    display: grid;
+    grid-template-columns: 68px auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .news-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .news-date {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .news-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
+    background: var(--surface-3);
+    color: var(--ink-2);
+  }
+
+  .news-badge.paper {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .news-badge.milestone {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+
+  .news-badge.award {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .news-badge.offer {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+
+  .news-title {
+    font-size: 13.5px;
+    font-weight: 550;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  .news-title.link:hover {
+    color: var(--accent);
+  }
+
+  /* Sections Below Bento */
+  .home-section {
+    margin-top: 44px;
+  }
+
+  .pubs-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Experience & Awards Symmetric Bento Grid (Zero Dead Space) */
+  .exp-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .exp-panel {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .awards-panel-wide {
+    grid-column: span 2;
+  }
+
+  .panel-head-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-heading.no-border {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .panel-heading {
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .xp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .xp-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+
+  .xp-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .xp-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .xp-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .xp-org {
+    font-size: 14.5px;
+    font-weight: 650;
+    color: var(--ink);
+    line-height: 1.35;
+    min-width: 0;
+  }
+
+  .xp-date {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .xp-role {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 2px 0 6px;
+  }
+
+  .xp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .xp-bullets li {
+    position: relative;
+    padding-left: 13px;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  .xp-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--ink-muted);
+  }
+
+  /* Awards 2-Column Symmetric Grid */
+  .awards-grid-2col {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+
+  .award-row {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  .award-row.top {
+    border-color: var(--amber-border, rgba(217, 119, 6, 0.28));
+    background: var(--amber-soft);
+  }
+
+  .award-yr {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .award-row.top .award-yr {
+    color: var(--amber);
+    font-weight: 700;
+  }
+
+  .award-name {
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  .panel-more {
+    display: inline-flex;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 14px;
+    width: 100%;
+    border-top: 1px dashed var(--border);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    transition: color 0.16s ease;
+  }
+
+  .xp-list + .panel-more {
+    margin-top: auto;
+  }
+
+  .xp-list {
+    margin-bottom: 14px;
+  }
+
+  .xp-list:last-child {
+    margin-bottom: 0;
+  }
+
+  .panel-more:hover {
+    color: var(--ink);
+  }
+
+  /* Responsive Tablet & Mobile */
+  @media (max-width: 960px) {
+    .hero-card,
+    .focus-card,
+    .trajectory-card,
+    .news-card {
+      grid-column: span 12;
+    }
+
+    .exp-bento-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .awards-panel-wide {
+      grid-column: span 1;
+    }
+
+    .awards-grid-2col {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .home-wrap {
+      padding-top: 18px;
+    }
+
+    .hero-card,
+    .focus-card,
+    .trajectory-card,
+    .news-card,
+    .exp-panel {
+      padding: 18px 16px;
+    }
+
+    .hero-identity {
+      gap: 14px;
+    }
+
+    .avatar-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+    }
+
+    .service-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .news-row {
+      grid-template-columns: auto 1fr;
+      gap: 6px 8px;
+    }
+
+    .news-body {
+      grid-column: span 2;
+    }
+
+    .xp-top {
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .award-row {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>

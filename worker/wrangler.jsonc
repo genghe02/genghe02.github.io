@@ -1,0 +1,26 @@
+{
+  // Cloudflare Workers + D1 configuration for Cookie-Free City-Level Visitor Map
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "hegeng-visitors",
+  "main": "visitor-worker.js",
+  "compatibility_date": "2026-12-13",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hegeng-visitors-db",
+      "database_id": "60a593c6-5666-4b08-abb7-789dba7121a9"
+    }
+  ]
+}

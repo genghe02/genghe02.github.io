@@ -1,0 +1,341 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NEWS_ITEMS } from '../data/profile';
+
+const years = Array.from(new Set(NEWS_ITEMS.map((item) => item.year)));
+const paperCount = NEWS_ITEMS.filter((i) => i.type === 'paper').length;
+const milestoneCount = NEWS_ITEMS.filter((i) => i.type === 'milestone' || i.type === 'offer').length;
+const awardCount = NEWS_ITEMS.filter((i) => i.type === 'award').length;
+---
+
+<BaseLayout
+  titleEn="News — He Geng (耿赫)"
+  titleZh="学术动态 — 耿赫 (He Geng)"
+  activeNav="news"
+>
+  <div class="shell">
+    <header class="subpage-hero reveal">
+      <span class="sec-eyebrow">
+        <span class="i18n-en">NEWS & UPDATES</span>
+        <span class="i18n-zh">学术动态归档</span>
+      </span>
+      <h1 class="subpage-title">
+        <span class="i18n-en">News</span>
+        <span class="i18n-zh">动态与进展</span>
+      </h1>
+      <p class="subpage-desc">
+        <span class="i18n-en">
+          Chronological updates on paper acceptances, research appointments, degree milestones, and academic honors.
+        </span>
+        <span class="i18n-zh">
+          按时间倒序记录论文录用、科研履新、学位进展与荣誉奖项等完整学术动态。
+        </span>
+      </p>
+
+      <div class="news-filters" id="newsFilters" role="tablist">
+        <button type="button" class="filter-chip active" data-filter="all">
+          <span class="i18n-en">All ({NEWS_ITEMS.length})</span>
+          <span class="i18n-zh">全部 ({NEWS_ITEMS.length})</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="paper">
+          <span class="i18n-en">Publications ({paperCount})</span>
+          <span class="i18n-zh">论文录用 ({paperCount})</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="milestone">
+          <span class="i18n-en">Milestones & Positions ({milestoneCount})</span>
+          <span class="i18n-zh">科研与学位 ({milestoneCount})</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="award">
+          <span class="i18n-en">Honors ({awardCount})</span>
+          <span class="i18n-zh">荣誉奖项 ({awardCount})</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="news-years-stack reveal reveal-d1" id="newsYearsStack">
+      {years.map((yr) => {
+        const items = NEWS_ITEMS.filter((i) => i.year === yr);
+        return (
+          <section class="year-group" data-year-group={yr}>
+            <div class="year-rail">
+              <span class="year-pill">{yr}</span>
+              <span class="year-line" aria-hidden="true"></span>
+            </div>
+
+            <div class="year-cards">
+              {items.map((item) => (
+                <article class="bento-card news-detail-card" data-news-type={item.type}>
+                  <div class="nd-meta">
+                    <time class="nd-date">
+                      <span class="i18n-en">{item.dateEn}</span>
+                      <span class="i18n-zh">{item.dateZh}</span>
+                    </time>
+                    <span class={`nd-badge ${item.type}`}>
+                      <span class="i18n-en">{item.tagEn}</span>
+                      <span class="i18n-zh">{item.tagZh}</span>
+                    </span>
+                  </div>
+
+                  <div class="nd-content">
+                    <h2 class="nd-title">
+                      {item.href ? (
+                        <a href={item.href} target="_blank" rel="noopener noreferrer">
+                          <span class="i18n-en">{item.titleEn}</span>
+                          <span class="i18n-zh">{item.titleZh}</span>
+                        </a>
+                      ) : (
+                        <>
+                          <span class="i18n-en">{item.titleEn}</span>
+                          <span class="i18n-zh">{item.titleZh}</span>
+                        </>
+                      )}
+                    </h2>
+
+                    <p class="nd-desc">
+                      <span class="i18n-en">{item.descEn}</span>
+                      <span class="i18n-zh">{item.descZh}</span>
+                    </p>
+
+                    {item.href && (
+                      <div class="nd-actions">
+                        <a href={item.href} target="_blank" rel="noopener noreferrer" class="nd-link-chip">
+                          <span class="i18n-en">View Paper / Link ↗</span>
+                          <span class="i18n-zh">查看论文 / 详情 ↗</span>
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const bar = document.getElementById('newsFilters');
+    const stack = document.getElementById('newsYearsStack');
+    if (!bar || !stack) return;
+
+    bar.querySelectorAll('.filter-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bar.querySelectorAll('.filter-chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.getAttribute('data-filter') || 'all';
+
+        stack.querySelectorAll('.year-group').forEach((group) => {
+          let visibleCount = 0;
+          group.querySelectorAll('.news-detail-card').forEach((card) => {
+            const t = card.getAttribute('data-news-type') || '';
+            const match =
+              f === 'all' ||
+              t === f ||
+              (f === 'milestone' && (t === 'milestone' || t === 'offer'));
+            card.style.display = match ? '' : 'none';
+            if (match) visibleCount++;
+          });
+          group.style.display = visibleCount > 0 ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .news-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .filter-chip {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .filter-chip:hover {
+    color: var(--ink);
+    border-color: var(--border-hover);
+  }
+
+  .filter-chip.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+    font-weight: 600;
+  }
+
+  .news-years-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .year-group {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .year-rail {
+    position: sticky;
+    top: 88px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 6px;
+  }
+
+  .year-pill {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .year-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .year-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .news-detail-card {
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .nd-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .nd-date {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+
+  .nd-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--surface-3);
+    color: var(--ink-2);
+  }
+
+  .nd-badge.paper {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .nd-badge.milestone,
+  .nd-badge.offer {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+
+  .nd-badge.award {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .nd-title {
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  .nd-title a:hover {
+    color: var(--accent);
+  }
+
+  .nd-desc {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .nd-actions {
+    margin-top: 12px;
+  }
+
+  .nd-link-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    transition: all 0.16s ease;
+  }
+
+  .nd-link-chip:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  @media (max-width: 780px) {
+    .year-group {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .year-rail {
+      position: static;
+    }
+
+    .news-detail-card {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 18px 16px;
+    }
+
+    .nd-meta {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+</style>

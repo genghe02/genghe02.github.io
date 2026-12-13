@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE } from '../data/profile';
+---
+
+<BaseLayout
+  titleEn="Schedule — He Geng (耿赫)"
+  titleZh="预约交流 — 耿赫 (He Geng)"
+  activeNav="schedule"
+>
+  <div class="shell">
+    <header class="subpage-hero reveal">
+      <span class="sec-eyebrow">
+        <span class="i18n-en">OFFICE HOURS & COLLABORATION</span>
+        <span class="i18n-zh">学术交流与预约</span>
+      </span>
+      <h1 class="subpage-title">
+        <span class="i18n-en">Schedule a Meeting</span>
+        <span class="i18n-zh">预约交流</span>
+      </h1>
+      <p class="subpage-desc">
+        <span class="i18n-en">
+          Always happy to discuss Code LLMs, model compression, interpretability, research collaborations, or chat over coffee.
+        </span>
+        <span class="i18n-zh">
+          非常欢迎探讨代码大模型、模型压缩、可解释性研究、学术合作，或约一杯咖啡轻松聊聊。
+        </span>
+      </p>
+    </header>
+
+    <section class="sched-bento reveal reveal-d1">
+      <article class="bento-card booking-card">
+        <div class="booking-left">
+          <div class="booking-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg>
+          </div>
+          <div>
+            <h2 class="booking-title">
+              <span class="i18n-en">Book a 1:1 Slot via Notion Calendar</span>
+              <span class="i18n-zh">通过 Notion Calendar 预约 1 对 1 时段</span>
+            </h2>
+            <p class="booking-sub">
+              <span class="i18n-en">Available time slots are synced automatically with my live calendar.</span>
+              <span class="i18n-zh">空闲时段与我的实时日程自动同步，点击右侧按钮即可选择合适时间。</span>
+            </p>
+          </div>
+        </div>
+
+        <a href={PROFILE.bookingUrl} target="_blank" rel="noopener noreferrer" class="btn-pill primary booking-cta">
+          <span class="i18n-en">Pick a Time ↗</span>
+          <span class="i18n-zh">选择预约时段 ↗</span>
+        </a>
+      </article>
+
+      <article class="bento-card calendar-card">
+        <div class="cal-head">
+          <h3 class="cal-title">
+            <span class="i18n-en">Live Schedule Reference (UTC+8)</span>
+            <span class="i18n-zh">实时日程参考 (UTC+8)</span>
+          </h3>
+        </div>
+        <div class="cal-frame-wrap">
+          <iframe
+            src={PROFILE.calendarEmbedUrl}
+            width="100%"
+            height="580"
+            frameborder="0"
+            scrolling="no"
+            title="He Geng's Google Calendar"
+          ></iframe>
+        </div>
+      </article>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .sched-bento {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .booking-card {
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .booking-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .booking-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .booking-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .booking-sub {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+
+  .booking-cta {
+    padding: 10px 20px;
+    font-size: 13.5px;
+  }
+
+  .calendar-card {
+    padding: 20px;
+  }
+
+  .cal-head {
+    margin-bottom: 12px;
+  }
+
+  .cal-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cal-frame-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #ffffff;
+  }
+
+  .cal-frame-wrap iframe {
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    .booking-card {
+      padding: 18px;
+    }
+
+    .booking-cta {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .cal-frame-wrap iframe {
+      height: 440px;
+    }
+  }
+</style>

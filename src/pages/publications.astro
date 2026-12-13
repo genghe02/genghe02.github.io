@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import { PUBLICATIONS } from '../data/publications';
+---
+
+<BaseLayout
+  titleEn="Publications — He Geng (耿赫)"
+  titleZh="发表论文 — 耿赫 (He Geng)"
+  activeNav="publications"
+>
+  <div class="shell">
+    <header class="subpage-hero reveal">
+      <span class="sec-eyebrow">
+        <span class="i18n-en">PUBLICATIONS ARCHIVE</span>
+        <span class="i18n-zh">学术论文全集</span>
+      </span>
+      <h1 class="subpage-title">
+        <span class="i18n-en">Publications</span>
+        <span class="i18n-zh">发表论文</span>
+      </h1>
+      <p class="subpage-desc">
+        <span class="i18n-en">
+          Peer-reviewed papers across ACL, EMNLP, and COLM on LLM alignment, knowledge updating, biosecurity evaluation, and multimodal watermarking.
+        </span>
+        <span class="i18n-zh">
+          在 ACL、EMNLP、COLM 等国际会议发表的代表性研究工作，涵盖大模型细粒度对齐、临床知识更新、生物安全风险量化与跨模态水印。
+        </span>
+      </p>
+
+      <div class="pub-filters" id="pubFilters" role="tablist">
+        <button type="button" class="filter-chip active" data-filter="all">
+          <span class="i18n-en">All ({PUBLICATIONS.length})</span>
+          <span class="i18n-zh">全部 ({PUBLICATIONS.length})</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="first">
+          <span class="i18n-en">First Author</span>
+          <span class="i18n-zh">第一作者</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="alignment">
+          <span class="i18n-en">Alignment & Medical</span>
+          <span class="i18n-zh">模型对齐与医疗</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="safety">
+          <span class="i18n-en">Safety & Trustworthiness</span>
+          <span class="i18n-zh">安全与可信评测</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="2026">2026</button>
+        <button type="button" class="filter-chip" data-filter="2025">2025</button>
+      </div>
+    </header>
+
+    <section class="pubs-list reveal reveal-d1" id="pubsList">
+      {PUBLICATIONS.map((paper) => <PublicationCard paper={paper} />)}
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const bar = document.getElementById('pubFilters');
+    const list = document.getElementById('pubsList');
+    if (!bar || !list) return;
+
+    bar.querySelectorAll('.filter-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bar.querySelectorAll('.filter-chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.getAttribute('data-filter') || 'all';
+
+        list.querySelectorAll('.pub-card').forEach((card) => {
+          let match = true;
+          if (f === 'first') match = card.getAttribute('data-first') === 'true';
+          else if (f === '2026' || f === '2025') match = card.getAttribute('data-year') === f;
+          else if (f !== 'all') {
+            const topics = (card.getAttribute('data-topics') || '').split(',');
+            match = topics.includes(f);
+          }
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .pub-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .filter-chip {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .filter-chip:hover {
+    color: var(--ink);
+    border-color: var(--border-hover);
+  }
+
+  .filter-chip.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+    font-weight: 600;
+  }
+
+  .pubs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+</style>

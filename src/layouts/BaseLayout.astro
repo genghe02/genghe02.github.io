@@ -1,0 +1,275 @@
+---
+import '../styles/global.css';
+import { PROFILE } from '../data/profile';
+
+interface Props {
+  titleEn: string;
+  titleZh: string;
+  description?: string;
+  activeNav: 'home' | 'news' | 'publications' | 'experience' | 'misc' | 'schedule';
+}
+
+const {
+  titleEn,
+  titleZh,
+  description = 'He Geng (耿赫) — Incoming Ph.D. Student at HKUST(GZ) DSA Thrust & Research Engineer at SMU. Researching Code LLMs, LLM Compression, and LLM Interpretability.',
+  activeNav,
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light" data-title-en={titleEn} data-title-zh={titleZh}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titleEn}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Pixelify+Sans:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Synchronous pre-paint theme & language initializer: ZERO FOUC -->
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const qLang = params.get('lang');
+          if (qLang === 'zh' || qLang === 'en') {
+            localStorage.setItem('site_lang', qLang);
+          }
+          const lang = qLang === 'zh' || qLang === 'en'
+            ? qLang
+            : localStorage.getItem('site_lang') || 'en';
+          root.dataset.lang = lang === 'zh' ? 'zh' : 'en';
+          root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+          const savedTheme = localStorage.getItem('site_theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = savedTheme === 'dark' || savedTheme === 'light'
+            ? savedTheme
+            : (prefersDark ? 'dark' : 'light');
+          root.dataset.theme = theme;
+
+          const nextTitle = root.dataset[root.dataset.lang === 'zh' ? 'titleZh' : 'titleEn'];
+          if (nextTitle) document.title = nextTitle;
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="nav-pill" aria-label="Main Navigation">
+        <a href="/" class="brand">
+          <span class="brand-mark">HG</span>
+          <span class="i18n-en">He Geng</span>
+          <span class="i18n-zh">耿赫</span>
+        </a>
+
+        <ul class="nav-links">
+          <li>
+            <a href="/" class={activeNav === 'home' ? 'active' : ''}>
+              <span class="i18n-en">Overview</span>
+              <span class="i18n-zh">主页</span>
+            </a>
+          </li>
+          <li>
+            <a href="/news/" class={activeNav === 'news' ? 'active' : ''}>
+              <span class="i18n-en">News</span>
+              <span class="i18n-zh">动态</span>
+            </a>
+          </li>
+          <li>
+            <a href="/publications/" class={activeNav === 'publications' ? 'active' : ''}>
+              <span class="i18n-en">Publications</span>
+              <span class="i18n-zh">论文</span>
+            </a>
+          </li>
+          <li>
+            <a href="/experience/" class={activeNav === 'experience' ? 'active' : ''}>
+              <span class="i18n-en">Experience</span>
+              <span class="i18n-zh">履历</span>
+            </a>
+          </li>
+          <li>
+            <a href="/misc/" class={activeNav === 'misc' ? 'active' : ''}>
+              <span class="i18n-en">Misc</span>
+              <span class="i18n-zh">足迹</span>
+            </a>
+          </li>
+          <li>
+            <a href="/schedule/" class={activeNav === 'schedule' ? 'active' : ''}>
+              <span class="i18n-en">Schedule</span>
+              <span class="i18n-zh">预约</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-controls">
+          <button type="button" class="lang-switch" id="langSwitch" aria-label="Switch language / 切换中英文">
+            <span class="lang-pill" data-lang-val="en">EN</span>
+            <span class="lang-pill" data-lang-val="zh">中文</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="themeSwitch" aria-label="Toggle color theme">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+
+          <button type="button" class="icon-btn menu-toggle" id="mobileMenuBtn" aria-label="Toggle menu">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="/" class={activeNav === 'home' ? 'active' : ''}>
+          <span class="i18n-en">Overview</span>
+          <span class="i18n-zh">主页概览</span>
+        </a>
+        <a href="/news/" class={activeNav === 'news' ? 'active' : ''}>
+          <span class="i18n-en">News</span>
+          <span class="i18n-zh">学术动态</span>
+        </a>
+        <a href="/publications/" class={activeNav === 'publications' ? 'active' : ''}>
+          <span class="i18n-en">Publications</span>
+          <span class="i18n-zh">发表论文</span>
+        </a>
+        <a href="/experience/" class={activeNav === 'experience' ? 'active' : ''}>
+          <span class="i18n-en">Experience</span>
+          <span class="i18n-zh">履历与荣誉</span>
+        </a>
+        <a href="/misc/" class={activeNav === 'misc' ? 'active' : ''}>
+          <span class="i18n-en">Misc</span>
+          <span class="i18n-zh">足迹与成就</span>
+        </a>
+        <a href="/schedule/" class={activeNav === 'schedule' ? 'active' : ''}>
+          <span class="i18n-en">Schedule</span>
+          <span class="i18n-zh">预约交流</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p>
+          <span class="i18n-en">&copy; 2026 He Geng (耿赫). Built with Astro.</span>
+          <span class="i18n-zh">&copy; 2026 耿赫 (He Geng) · 基于 Astro 构建</span>
+        </p>
+        <div class="footer-links">
+          <a href={`mailto:${PROFILE.email}`}>Email</a>
+          <a href={PROFILE.scholar} target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+
+        function setLang(next) {
+          if (next !== 'en' && next !== 'zh') return;
+          root.dataset.lang = next;
+          root.lang = next === 'zh' ? 'zh-CN' : 'en';
+          const nextTitle = root.dataset[next === 'zh' ? 'titleZh' : 'titleEn'];
+          if (nextTitle) document.title = nextTitle;
+          try { localStorage.setItem('site_lang', next); } catch (_) {}
+          window.dispatchEvent(new CustomEvent('site-lang-change', { detail: { lang: next } }));
+        }
+
+        function setTheme(next) {
+          if (next !== 'light' && next !== 'dark') return;
+          root.dataset.theme = next;
+          try { localStorage.setItem('site_theme', next); } catch (_) {}
+          window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { theme: next } }));
+        }
+
+        window.SitePrefs = {
+          getLang: () => root.dataset.lang || 'en',
+          getTheme: () => root.dataset.theme || 'light',
+          setLang,
+          setTheme,
+          toast: (msgEn, msgZh) => {
+            const t = document.getElementById('copyToast');
+            if (!t) return;
+            t.textContent = (root.dataset.lang === 'zh' ? msgZh : msgEn) || msgEn;
+            t.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+          },
+        };
+
+        const langBtn = document.getElementById('langSwitch');
+        if (langBtn) {
+          langBtn.addEventListener('click', (e) => {
+            const pill = e.target.closest('[data-lang-val]');
+            const cur = root.dataset.lang || 'en';
+            if (pill) {
+              const target = pill.getAttribute('data-lang-val');
+              setLang(target === cur ? (cur === 'en' ? 'zh' : 'en') : target);
+            } else {
+              setLang(cur === 'en' ? 'zh' : 'en');
+            }
+          });
+        }
+
+        const themeBtn = document.getElementById('themeSwitch');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+          });
+        }
+
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const drawer = document.getElementById('mobileDrawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', () => drawer.classList.toggle('open'));
+          drawer.querySelectorAll('a').forEach((a) =>
+            a.addEventListener('click', () => drawer.classList.remove('open'))
+          );
+        }
+
+        // Subtle Bento Spotlight tracker + BibTeX one-click copy handler
+        document.addEventListener('pointermove', (e) => {
+          const card = e.target.closest && e.target.closest('.bento-card');
+          if (!card) return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        }, { passive: true });
+
+        document.addEventListener('click', async (e) => {
+          const bibBtn = e.target.closest && e.target.closest('[data-bib-toggle]');
+          if (bibBtn) {
+            const id = bibBtn.getAttribute('data-bib-toggle');
+            const drawerEl = document.getElementById(`bib-${id}`);
+            if (drawerEl) {
+              drawerEl.classList.toggle('open');
+            }
+            return;
+          }
+
+          const copyBtn = e.target.closest && e.target.closest('[data-bib-copy]');
+          if (copyBtn) {
+            const raw = copyBtn.getAttribute('data-bib-copy') || '';
+            try {
+              await navigator.clipboard.writeText(raw);
+              window.SitePrefs.toast('Copied BibTeX to clipboard', '已复制 BibTeX 引用');
+            } catch (_) {}
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

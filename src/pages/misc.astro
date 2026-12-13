@@ -110,6 +110,7 @@ const serializedAchievements = JSON.stringify(ACHIEVEMENTS_CONFIG);
 
       const CATEGORY_META = {
         all:   { en: 'All',         zh: '全部' },
+        home:  { en: 'Home',        zh: '回家' },
         study: { en: 'Study',       zh: '求学' },
         work:  { en: 'Work',        zh: '科研与工作' },
         conf:  { en: 'Conferences', zh: '学术会议' },
@@ -212,7 +213,7 @@ const serializedAchievements = JSON.stringify(ACHIEVEMENTS_CONFIG);
       let viewLat = 22;
       let zoom = 1;
       const MIN_ZOOM = 1;
-      const MAX_ZOOM = 2.6;
+      const MAX_ZOOM = 3.8;
       let flyAnimId = null;
       const markerEls = new Map();
 
@@ -532,7 +533,13 @@ const serializedAchievements = JSON.stringify(ACHIEVEMENTS_CONFIG);
 
       function selectPlace(placeId, animate) {
         activePlaceId = placeId;
-        document.querySelectorAll('.fp-place-btn').forEach((b) => b.classList.toggle('active', b.dataset.id === placeId));
+        document.querySelectorAll('.fp-place-btn').forEach((b) => {
+          const isAct = b.dataset.id === placeId;
+          b.classList.toggle('active', isAct);
+          if (isAct && animate) {
+            b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
+        });
         const target = FOOTPRINTS.find((p) => p.id === placeId);
         if (target && animate) flyTo(target.lat, target.lon);
         else drawGlobe();
@@ -549,7 +556,7 @@ const serializedAchievements = JSON.stringify(ACHIEVEMENTS_CONFIG);
 
         const filtersEl = document.getElementById('fpFilters');
         if (filtersEl) {
-          const cats = ['all', ...['conf', 'study', 'work', 'trip'].filter((c) => FOOTPRINTS.some((p) => p.cats.includes(c)))];
+          const cats = ['all', ...['home', 'conf', 'study', 'work', 'trip'].filter((c) => FOOTPRINTS.some((p) => p.cats.includes(c)))];
           filtersEl.innerHTML = cats.map((cat) => {
             const label = CATEGORY_META[cat][lang] || CATEGORY_META[cat].en;
             const dot = cat === 'all' ? '' : `<span class="fp-dot" data-cat="${cat}"></span>`;
@@ -626,8 +633,8 @@ const serializedAchievements = JSON.stringify(ACHIEVEMENTS_CONFIG);
           if (zoomInBtn) zoomInBtn.disabled = zoom >= MAX_ZOOM - 0.01;
           if (zoomOutBtn) zoomOutBtn.disabled = zoom <= MIN_ZOOM + 0.01;
         };
-        if (zoomInBtn) zoomInBtn.addEventListener('click', () => { zoom = Math.min(MAX_ZOOM, +(zoom + 0.4).toFixed(2)); syncZoom(); drawGlobe(); });
-        if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => { zoom = Math.max(MIN_ZOOM, +(zoom - 0.4).toFixed(2)); syncZoom(); drawGlobe(); });
+        if (zoomInBtn) zoomInBtn.addEventListener('click', () => { zoom = Math.min(MAX_ZOOM, +(zoom + 0.55).toFixed(2)); syncZoom(); drawGlobe(); });
+        if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => { zoom = Math.max(MIN_ZOOM, +(zoom - 0.55).toFixed(2)); syncZoom(); drawGlobe(); });
         syncZoom();
         window.addEventListener('resize', drawGlobe);
       }
@@ -662,6 +669,7 @@ const serializedAchievements = JSON.stringify(ACHIEVEMENTS_CONFIG);
 
 <style is:global>
   .fp-bento {
+    --fp-home: #e11d48;
     --fp-study: #10b981;
     --fp-work: #3b82f6;
     --fp-conf: #ea580c;
@@ -733,6 +741,7 @@ const serializedAchievements = JSON.stringify(ACHIEVEMENTS_CONFIG);
     border-radius: 50%;
     flex-shrink: 0;
   }
+  .fp-dot[data-cat="home"]  { background: var(--fp-home); }
   .fp-dot[data-cat="study"] { background: var(--fp-study); }
   .fp-dot[data-cat="work"]  { background: var(--fp-work); }
   .fp-dot[data-cat="study-work"] { background: linear-gradient(135deg, var(--fp-study) 50%, var(--fp-work) 50%); }
@@ -797,6 +806,7 @@ const serializedAchievements = JSON.stringify(ACHIEVEMENTS_CONFIG);
     flex-shrink: 0;
     transition: transform 0.18s ease;
   }
+  .g-pin[data-cat="home"]  { background: var(--fp-home); }
   .g-pin[data-cat="study"] { background: var(--fp-study); }
   .g-pin[data-cat="work"]  { background: var(--fp-work); }
   .g-pin[data-cat="study-work"] { background: linear-gradient(135deg, var(--fp-study) 50%, var(--fp-work) 50%); }
@@ -863,14 +873,21 @@ const serializedAchievements = JSON.stringify(ACHIEVEMENTS_CONFIG);
 
   .fp-places {
     list-style: none;
-    max-height: 360px;
+    max-height: 368px;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--border-hover) transparent;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+    align-content: start;
     padding-right: 4px;
+  }
+
+  @media (max-width: 720px) {
+    .fp-places {
+      grid-template-columns: 1fr;
+    }
   }
 
   .fp-place-btn {

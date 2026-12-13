@@ -15,6 +15,8 @@ const {
   description = 'He Geng (耿赫) — Incoming Ph.D. Student at HKUST(GZ) DSA Thrust & Research Engineer at SMU. Researching Code LLMs, LLM Compression, and LLM Interpretability.',
   activeNav,
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, 'https://hegeng.me').href;
 ---
 
 <!DOCTYPE html>
@@ -24,6 +26,10 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{titleEn}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" sizes="32x32" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -39,9 +45,15 @@ const {
       />
     </noscript>
 
-    <!-- Synchronous pre-paint theme & language initializer: ZERO FOUC -->
+    <!-- Synchronous pre-paint canonical redirect (genghe02.github.io -> hegeng.me) + theme & language initializer -->
     <script is:inline>
       (function () {
+        if (window.location.hostname === 'genghe02.github.io') {
+          window.location.replace(
+            'https://hegeng.me' + window.location.pathname + window.location.search + window.location.hash
+          );
+          return;
+        }
         const root = document.documentElement;
         try {
           const params = new URLSearchParams(window.location.search);
@@ -78,7 +90,7 @@ const {
       <header class="site-header">
       <nav class="nav-pill" aria-label="Main Navigation">
         <a href="/" class="brand">
-          <span class="brand-mark">HG</span>
+          <img class="brand-logo" src="/favicon.svg" alt="" width="28" height="28" decoding="async" />
           <span class="i18n-en">He Geng</span>
           <span class="i18n-zh">耿赫</span>
         </a>

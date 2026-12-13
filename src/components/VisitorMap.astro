@@ -204,7 +204,7 @@ const apiBase = import.meta.env.PUBLIC_VISITOR_API || 'https://hegeng.me';
         });
         const endpoint = `${base}/api/log`;
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 1800);
+        const timer = setTimeout(() => ctrl.abort(), 4500);
         await fetch(endpoint, {
           method: 'POST',
           body: payload,

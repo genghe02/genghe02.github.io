@@ -17,7 +17,8 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:4321',
 ]);
 
-const CF_DIST_RAW_BASE = 'https://raw.githubusercontent.com/genghe02/genghe02.github.io/cf-dist';
+const CF_DIST_REPO_RAW = 'https://raw.githubusercontent.com/genghe02/genghe02.github.io';
+const CF_DIST_REF_API = 'https://api.github.com/repos/genghe02/genghe02.github.io/git/ref/heads/cf-dist';
 const SUBAPP_ORIGIN = 'https://genghe02.github.io';
 
 const MIME_BY_EXT = {
@@ -184,6 +185,29 @@ async function handleLifeAchievementsProxy(request, url) {
   });
 }
 
+async function resolveDistRef() {
+  try {
+    const res = await fetch(CF_DIST_REF_API, {
+      headers: {
+        'User-Agent': 'hegeng-site-edge-worker',
+        'Accept': 'application/vnd.github+json',
+      },
+      cf: {
+        cacheEverything: true,
+        cacheTtlByStatus: { '200-299': 30, '400-599': 15 },
+      },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const sha = data && data.object && data.object.sha;
+      if (typeof sha === 'string' && /^[0-9a-f]{40}$/i.test(sha)) {
+        return sha;
+      }
+    }
+  } catch (_) {}
+  return 'cf-dist';
+}
+
 async function handleStaticSite(request, url) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
@@ -209,6 +233,7 @@ async function handleStaticSite(request, url) {
 
   const isHashedAsset = resolvedPath.startsWith('/_astro/');
   const isHtml = resolvedPath.endsWith('.html');
+  const distRef = isHashedAsset ? 'cf-dist' : await resolveDistRef();
   const cacheTtl = isHashedAsset ? 31536000 : isHtml ? 60 : 3600;
   const cacheControl = isHashedAsset
     ? 'public, max-age=31536000, immutable'
@@ -216,7 +241,7 @@ async function handleStaticSite(request, url) {
       ? 'public, max-age=60, must-revalidate'
       : 'public, max-age=3600, stale-while-revalidate=86400';
 
-  const upstream = await fetch(`${CF_DIST_RAW_BASE}${resolvedPath}`, {
+  const upstream = await fetch(`${CF_DIST_REPO_RAW}/${distRef}${resolvedPath}`, {
     method: 'GET',
     cf: {
       cacheEverything: true,

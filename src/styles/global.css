@@ -218,20 +218,13 @@ img {
   white-space: nowrap;
 }
 
-.brand-mark {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: var(--ink);
-  color: var(--surface);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: -0.04em;
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: block;
   flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(15, 34, 38, 0.18);
 }
 
 .nav-links {

@@ -23,6 +23,13 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://hegeng.me').href;
 <html lang="en" data-lang="en" data-theme="light" data-title-en={titleEn} data-title-zh={titleZh}>
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      if (window.location.hostname === 'genghe02.github.io') {
+        window.location.replace(
+          'https://hegeng.me' + window.location.pathname + window.location.search + window.location.hash
+        );
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{titleEn}</title>
     <meta name="description" content={description} />
@@ -45,15 +52,9 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://hegeng.me').href;
       />
     </noscript>
 
-    <!-- Synchronous pre-paint canonical redirect (genghe02.github.io -> hegeng.me) + theme & language initializer -->
+    <!-- Synchronous pre-paint theme & language initializer: ZERO FOUC -->
     <script is:inline>
       (function () {
-        if (window.location.hostname === 'genghe02.github.io') {
-          window.location.replace(
-            'https://hegeng.me' + window.location.pathname + window.location.search + window.location.hash
-          );
-          return;
-        }
         const root = document.documentElement;
         try {
           const params = new URLSearchParams(window.location.search);

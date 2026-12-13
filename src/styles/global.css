@@ -5,60 +5,42 @@
 
 :root,
 html[data-theme="light"] {
-  --bg: #f3f5f8;
-  --bg-grid: rgba(15, 23, 42, 0.036);
-  --bg-dot: rgba(15, 23, 42, 0.088);
-  --wash-1: rgba(37, 99, 235, 0.145);
-  --wash-2: rgba(13, 148, 136, 0.125);
-  --wash-3: rgba(217, 119, 6, 0.085);
-  --rail-line: rgba(15, 23, 42, 0.105);
-  --rail-line-soft: rgba(15, 23, 42, 0.045);
-  --rail-outer: rgba(15, 23, 42, 0.06);
-  --crosshair: rgba(37, 99, 235, 0.56);
+  --bg: #f5f5f0;
   --surface: #ffffff;
-  --surface-2: #f8fafc;
-  --surface-3: #f1f5f9;
-  --nav-bg: rgba(255, 255, 255, 0.82);
-  --ink: #0f172a;
-  --ink-2: #475569;
-  --ink-3: #64748b;
-  --ink-muted: #94a3b8;
-  --border: rgba(15, 23, 42, 0.08);
-  --border-hover: rgba(15, 23, 42, 0.18);
+  --surface-2: #f9f9f6;
+  --surface-3: #eff1ee;
+  --nav-bg: rgba(255, 255, 255, 0.84);
+  --ink: #111827;
+  --ink-2: #465362;
+  --ink-3: #647280;
+  --ink-muted: #939fab;
+  --border: rgba(17, 24, 39, 0.075);
+  --border-hover: rgba(17, 24, 39, 0.16);
   --accent: #2563eb;
-  --accent-soft: rgba(37, 99, 235, 0.09);
+  --accent-soft: rgba(37, 99, 235, 0.085);
   --accent-border: rgba(37, 99, 235, 0.22);
-  --emerald: #10b981;
-  --emerald-soft: rgba(16, 185, 129, 0.11);
+  --emerald: #0d9488;
+  --emerald-soft: rgba(13, 148, 136, 0.11);
   --amber: #d97706;
   --amber-soft: rgba(217, 119, 6, 0.1);
-  --spotlight: rgba(37, 99, 235, 0.045);
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 24px -8px rgba(15, 23, 42, 0.05);
-  --shadow-card-hover: 0 2px 6px rgba(15, 23, 42, 0.05), 0 16px 36px -10px rgba(15, 23, 42, 0.09);
+  --spotlight: rgba(37, 99, 235, 0.04);
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.028), 0 10px 26px -10px rgba(17, 24, 39, 0.055);
+  --shadow-card-hover: 0 2px 6px rgba(17, 24, 39, 0.045), 0 18px 38px -12px rgba(17, 24, 39, 0.09);
   --code-bg: #0f172a;
   --code-ink: #e2e8f0;
   color-scheme: light;
 }
 
 html[data-theme="dark"] {
-  --bg: #080a0f;
-  --bg-grid: rgba(255, 255, 255, 0.034);
-  --bg-dot: rgba(255, 255, 255, 0.075);
-  --wash-1: rgba(59, 130, 246, 0.21);
-  --wash-2: rgba(16, 185, 129, 0.135);
-  --wash-3: rgba(99, 102, 241, 0.13);
-  --rail-line: rgba(255, 255, 255, 0.10);
-  --rail-line-soft: rgba(255, 255, 255, 0.04);
-  --rail-outer: rgba(255, 255, 255, 0.055);
-  --crosshair: rgba(96, 165, 250, 0.60);
-  --surface: #11141d;
-  --surface-2: #161a26;
-  --surface-3: #1d2231;
-  --nav-bg: rgba(17, 20, 29, 0.8);
+  --bg: #0c1214;
+  --surface: #131b1e;
+  --surface-2: #182226;
+  --surface-3: #1f2c31;
+  --nav-bg: rgba(19, 27, 30, 0.82);
   --ink: #f1f5f9;
-  --ink-2: #94a3b8;
-  --ink-3: #7c8ba1;
-  --ink-muted: #526077;
+  --ink-2: #9ab0b8;
+  --ink-3: #7b9099;
+  --ink-muted: #536872;
   --border: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(255, 255, 255, 0.18);
   --accent: #60a5fa;
@@ -71,7 +53,7 @@ html[data-theme="dark"] {
   --spotlight: rgba(96, 165, 250, 0.07);
   --shadow-card: 0 1px 0 inset rgba(255, 255, 255, 0.04), 0 12px 28px -10px rgba(0, 0, 0, 0.55);
   --shadow-card-hover: 0 1px 0 inset rgba(255, 255, 255, 0.07), 0 18px 40px -10px rgba(0, 0, 0, 0.7);
-  --code-bg: #06080c;
+  --code-bg: #070b0d;
   --code-ink: #cbd5e1;
   color-scheme: dark;
 }
@@ -86,8 +68,6 @@ html[data-theme="dark"] {
   --radius-lg: 20px;
   --radius-xl: 24px;
   --max-w: 1180px;
-  --frame-w: 1236px;
-  --outer-frame-w: 1580px;
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -117,19 +97,13 @@ body {
   line-height: 1.65;
   color: var(--ink);
   background-color: var(--bg);
-  background-image:
-    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px),
-    radial-gradient(var(--bg-dot) 1px, transparent 1px);
-  background-size: 64px 64px, 64px 64px, 16px 16px;
-  background-position: top center;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* ----------------------------------------------------------
-   Academic Gallery Wash & Architectural Blueprint Frame Rails
+   Serene Gallery Canvas: Full-Bleed Top Watercolor Wash
    ---------------------------------------------------------- */
 .page-stage {
   position: relative;
@@ -145,148 +119,25 @@ body {
   flex: 1;
 }
 
-/* Full-bleed atmospheric gallery wash anchoring the top skyline */
 .sky-wash {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: clamp(320px, 38vw, 480px);
+  height: clamp(250px, 36vw, 390px);
   pointer-events: none;
   z-index: 0;
+  opacity: 0.56;
   background:
-    radial-gradient(54% 118% at 9% 0%, var(--wash-1), transparent 72%),
-    radial-gradient(48% 112% at 91% 0%, var(--wash-2), transparent 72%),
-    radial-gradient(30% 82% at 58% 6%, var(--wash-3), transparent 70%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 44%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.72) 44%, transparent 100%);
+    radial-gradient(55% 120% at 8% 0%, rgba(90, 120, 118, 0.60), transparent 72%),
+    radial-gradient(45% 110% at 100% 0%, rgba(51, 88, 85, 0.45), transparent 72%),
+    radial-gradient(22% 72% at 70% 8%, rgba(221, 96, 60, 0.36), transparent 70%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.58) 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.58) 40%, transparent 100%);
 }
 
-/* Continuous vertical blueprint guide rails framing the Bento stage */
-.arch-rails {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.arch-rails-main {
-  max-width: var(--frame-w);
-  height: 100%;
-  margin: 0 auto;
-  border-left: 1px solid var(--rail-line);
-  border-right: 1px solid var(--rail-line);
-}
-
-.arch-rails-outer {
-  display: none;
-}
-
-@media (min-width: 1640px) {
-  .arch-rails-outer {
-    display: block;
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 100%;
-    max-width: var(--outer-frame-w);
-    transform: translateX(-50%);
-    border-left: 1px dashed var(--rail-outer);
-    border-right: 1px dashed var(--rail-outer);
-  }
-}
-
-/* Full-bleed horizontal architectural datum lines + crosshair nodes */
-.arch-datum {
-  position: relative;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--rail-line-soft) 5%,
-    var(--rail-line) 16%,
-    var(--rail-line) 84%,
-    var(--rail-line-soft) 95%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 2;
-}
-
-.arch-datum.top-datum {
-  margin-top: 16px;
-}
-
-.arch-datum.sec-datum {
-  margin: 38px 0 34px;
-}
-
-.arch-datum.sub-datum {
-  margin: 0 0 26px;
-}
-
-.arch-nodes {
-  max-width: var(--frame-w);
-  margin: 0 auto;
-  height: 0;
-  position: relative;
-}
-
-.arch-nodes::before,
-.arch-nodes::after {
-  content: "";
-  position: absolute;
-  top: 0.5px;
-  width: 11px;
-  height: 11px;
-  background:
-    linear-gradient(var(--crosshair), var(--crosshair)) center / 11px 1.4px no-repeat,
-    linear-gradient(var(--crosshair), var(--crosshair)) center / 1.4px 11px no-repeat;
-  box-shadow: 0 0 0 3px var(--bg);
-  border-radius: 2px;
-}
-
-.arch-nodes::before {
-  left: 0.5px;
-  transform: translate(-50%, -50%);
-}
-
-.arch-nodes::after {
-  right: 0.5px;
-  transform: translate(50%, -50%);
-}
-
-.arch-coord-l,
-.arch-coord-r {
-  display: none;
-}
-
-@media (min-width: 1500px) {
-  .arch-coord-l,
-  .arch-coord-r {
-    display: block;
-    position: absolute;
-    top: 10px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    opacity: 0.72;
-    white-space: nowrap;
-    user-select: none;
-  }
-
-  .arch-coord-l {
-    right: calc(100% + 16px);
-  }
-
-  .arch-coord-r {
-    left: calc(100% + 16px);
-  }
+html[data-theme="dark"] .sky-wash {
+  opacity: 0.38;
 }
 
 a {
@@ -689,39 +540,58 @@ html[data-theme="dark"] .icon-moon { display: none; }
   opacity: 1;
 }
 
-/* Footer */
+/* Footer with Full-Bleed Faded Monet Water Lilies */
 .site-footer {
   position: relative;
   z-index: 2;
-  margin-top: 56px;
-  padding: 0 0 44px;
+  margin-top: clamp(48px, 7vw, 88px);
+  padding: clamp(72px, 10vw, 124px) 0 30px;
   overflow: hidden;
 }
 
-.footer-wash {
+.footer-art {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(48% 130% at 14% 100%, var(--wash-1), transparent 72%),
-    radial-gradient(48% 130% at 86% 100%, var(--wash-2), transparent 72%);
-  opacity: 0.75;
-  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+  opacity: 0.50;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 46%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 46%, #000 100%);
+}
+
+html[data-theme="dark"] .footer-art {
+  opacity: 0.34;
+}
+
+.footer-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
 }
 
 .footer-inner {
   position: relative;
   z-index: 1;
-  padding-top: 28px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
   font-size: 13px;
+  color: var(--ink-2);
+}
+
+.footer-copy-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-painting-credit {
+  font-size: 12px;
   color: var(--ink-3);
+  opacity: 0.85;
 }
 
 .footer-links {
@@ -757,29 +627,8 @@ html[data-theme="dark"] .icon-moon { display: none; }
   .reveal { animation: none; }
 }
 
-/* Responsive Architectural Frame & Navbar */
-@media (max-width: 1270px) {
-  .arch-rails-main,
-  .arch-nodes {
-    margin: 0 14px;
-    max-width: none;
-  }
-
-  .shell {
-    padding: 0 34px;
-  }
-
-  .site-header {
-    padding: 0 34px;
-  }
-}
-
+/* Responsive Navbar & Shell */
 @media (max-width: 880px) {
-  .arch-rails,
-  .arch-nodes {
-    display: none;
-  }
-
   .shell {
     padding: 0 16px;
   }
@@ -788,14 +637,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
     top: 10px;
     padding: 0 12px;
     margin-top: 10px;
-  }
-
-  .arch-datum.top-datum {
-    margin-top: 12px;
-  }
-
-  .arch-datum.sec-datum {
-    margin: 28px 0 24px;
   }
 
   .nav-pill {

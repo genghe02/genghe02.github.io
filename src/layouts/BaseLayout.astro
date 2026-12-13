@@ -64,10 +64,6 @@ const {
   <body>
     <div class="page-stage">
       <div class="sky-wash" aria-hidden="true"></div>
-      <div class="arch-rails" aria-hidden="true">
-        <div class="arch-rails-outer"></div>
-        <div class="arch-rails-main"></div>
-      </div>
 
       <header class="site-header">
       <nav class="nav-pill" aria-label="Main Navigation">
@@ -161,30 +157,22 @@ const {
       </div>
       </header>
 
-      <div class="arch-datum top-datum" aria-hidden="true">
-        <div class="arch-nodes">
-          <span class="arch-coord-l">00 // HE GENG</span>
-          <span class="arch-coord-r">HKUST(GZ) · SMU</span>
-        </div>
-      </div>
-
       <main>
         <slot />
       </main>
 
       <footer class="site-footer">
-        <div class="arch-datum" aria-hidden="true">
-          <div class="arch-nodes">
-            <span class="arch-coord-l">EOF // 2026</span>
-            <span class="arch-coord-r">ASTRO · EDGE D1</span>
-          </div>
+        <div class="footer-art" aria-hidden="true">
+          <img src="/img/water-lilies.jpg" alt="" loading="lazy" decoding="async" />
         </div>
-        <div class="footer-wash" aria-hidden="true"></div>
         <div class="shell footer-inner">
-          <p>
-            <span class="i18n-en">&copy; 2026 He Geng (耿赫). Built with Astro.</span>
-            <span class="i18n-zh">&copy; 2026 耿赫 (He Geng) · 基于 Astro 构建</span>
-          </p>
+          <div class="footer-copy-group">
+            <p>
+              <span class="i18n-en">&copy; 2026 He Geng (耿赫). Built with Astro.</span>
+              <span class="i18n-zh">&copy; 2026 耿赫 (He Geng) · 基于 Astro 构建</span>
+            </p>
+            <span class="footer-painting-credit">Claude Monet · <em>Water Lilies</em></span>
+          </div>
           <div class="footer-links">
             <a href={`mailto:${PROFILE.email}`}>Email</a>
             <a href={PROFILE.scholar} target="_blank" rel="noopener noreferrer">Google Scholar</a>

@@ -51,16 +51,7 @@ const awardCount = NEWS_ITEMS.filter((i) => i.type === 'award').length;
         </button>
       </div>
     </header>
-  </div>
 
-  <div class="arch-datum sub-datum" aria-hidden="true">
-    <div class="arch-nodes">
-      <span class="arch-coord-l">01 // TIMELINE</span>
-      <span class="arch-coord-r">CHRONOLOGICAL LOG</span>
-    </div>
-  </div>
-
-  <div class="shell">
     <div class="news-years-stack reveal reveal-d1" id="newsYearsStack">
       {years.map((yr) => {
         const items = NEWS_ITEMS.filter((i) => i.year === yr);

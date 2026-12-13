@@ -1,4 +1,4 @@
-name: Deploy Astro Homepage to GitHub Pages
+name: Deploy Astro Homepage to Cloudflare Edge & GitHub Pages
 
 on:
   push:
@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -29,6 +29,15 @@ jobs:
         run: npm ci
       - name: Build with Astro
         run: npm run build
+      - name: Publish built dist to cf-dist branch for instant hegeng.me Edge delivery
+        run: |
+          cd dist
+          git init -b cf-dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "build: deploy static dist for hegeng.me"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" cf-dist
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

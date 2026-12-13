@@ -1,14 +1,20 @@
 {
-  // Cloudflare Workers + D1 configuration for Cookie-Free City-Level Visitor Map
+  // Unified Cloudflare Edge Worker + D1 configuration for https://hegeng.me
   "$schema": "../node_modules/wrangler/config-schema.json",
-  "name": "hegeng-visitors",
+  "name": "hegeng-site",
   "main": "visitor-worker.js",
   "compatibility_date": "2026-12-13",
   "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    { "pattern": "hegeng.me", "custom_domain": true },
+    { "pattern": "www.hegeng.me", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true,
+    "head_sampling_rate": 1,
     "logs": {
       "enabled": true,
+      "invocation_logs": true,
       "head_sampling_rate": 1
     },
     "traces": {

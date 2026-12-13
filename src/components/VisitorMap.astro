@@ -21,7 +21,7 @@ const MAP_H = Math.round(botPt[1] - topPt[1]);
 const projScale = proj.scale();
 const landSvgPath = geoPath(proj)(landFeature) || '';
 
-const apiBase = import.meta.env.PUBLIC_VISITOR_API || 'https://hegeng-visitors.hegeng.workers.dev';
+const apiBase = import.meta.env.PUBLIC_VISITOR_API || 'https://hegeng.me';
 ---
 
 <section class="home-section reveal reveal-d3" aria-labelledby="visitorsHeading">
@@ -224,8 +224,11 @@ const apiBase = import.meta.env.PUBLIC_VISITOR_API || 'https://hegeng-visitors.h
         location.hostname === '127.0.0.1' ||
         location.hostname.startsWith('192.168.');
 
-      const base = apiBase ? apiBase.replace(/\/$/, '') : '';
-      const shouldTryApi = Boolean(base) || !isLocalPreview;
+      const isOwnDomain =
+        location.hostname === 'hegeng.me' ||
+        location.hostname === 'www.hegeng.me';
+      const base = isOwnDomain ? '' : (apiBase ? apiBase.replace(/\/$/, '') : 'https://hegeng.me');
+      const shouldTryApi = isOwnDomain || Boolean(base) || !isLocalPreview;
 
       if (shouldTryApi) {
         const justLogged = await logVisit(base);

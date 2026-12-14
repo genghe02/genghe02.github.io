@@ -141,6 +141,7 @@ export const ACHIEVEMENTS_CONFIG = {
   xpCurrent: 450,
   xpMax: 600,
   appUrl: '/life-achievements/',
+  repoUrl: 'https://github.com/genghe02/life-achievements-board',
   mainTree: [
     {
       id: 'undergrad',

@@ -28,6 +28,8 @@ html[data-theme="light"] {
   --shadow-card-hover: 0 2px 6px rgba(17, 24, 39, 0.045), 0 18px 38px -12px rgba(17, 24, 39, 0.09);
   --code-bg: #0f172a;
   --code-ink: #e2e8f0;
+  --mayu-leg: #14171A;
+  --mayu-y: #3E7C99;
   color-scheme: light;
 }
 
@@ -55,6 +57,8 @@ html[data-theme="dark"] {
   --shadow-card-hover: 0 1px 0 inset rgba(255, 255, 255, 0.07), 0 18px 40px -10px rgba(0, 0, 0, 0.7);
   --code-bg: #070b0d;
   --code-ink: #cbd5e1;
+  --mayu-leg: #FFFFFF;
+  --mayu-y: #7FB6CE;
   color-scheme: dark;
 }
 
@@ -508,6 +512,27 @@ html[data-theme="dark"] .icon-moon { display: none; }
 
 .btn-pill.primary:hover {
   opacity: 0.92;
+}
+
+/* Official MAYU Lab inline icon & lockup rules (strictly no border, ring, shadow, or recoloring) */
+.mayu-inline {
+  white-space: nowrap;
+}
+
+.mayu-inline-icon {
+  display: inline-block;
+  height: 0.94em;
+  width: auto;
+  margin: 0 0.24em 0 0.06em;
+  vertical-align: -0.11em;
+}
+
+html[data-theme="dark"] .mayu-lockup-light {
+  display: none !important;
+}
+
+html:not([data-theme="dark"]) .mayu-lockup-dark {
+  display: none !important;
 }
 
 /* Page header for subpages */

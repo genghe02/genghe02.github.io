@@ -23,6 +23,9 @@ export interface AwardItem {
   titleZh: string;
 }
 
+const MAYU_ICON_HTML =
+  '<svg class="mayu-inline-icon" viewBox="3.5 7 41 34" fill="none" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 11L24 25L35.5 11M24 25L24 37" stroke="var(--mayu-y)"/><path d="M7.5 37L12.5 11M40.5 37L35.5 11" stroke="var(--mayu-leg)"/></svg>';
+
 export const EDUCATION: ExperienceItem[] = [
   {
     id: 'hkustgz-phd',
@@ -39,11 +42,11 @@ export const EDUCATION: ExperienceItem[] = [
     locationZh: '中国 · 广州',
     highlight: true,
     bulletsEn: [
-      'Advisor: <a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">Prof. Zhensu Sun</a> (in close collaboration with <a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">Prof. Zhou Yang</a>).',
+      `Advisor: <a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">Prof. Zhensu Sun</a> (<a href="https://github.com/MayuLab" target="_blank" rel="noopener noreferrer" class="mayu-inline">${MAYU_ICON_HTML}<strong>MAYU Lab</strong></a>), in close collaboration with <a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">Prof. Zhou Yang</a>.`,
       'Research on Code LLMs, LLM compression, and LLM interpretability.',
     ],
     bulletsZh: [
-      '导师：<a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">孙振俗教授 (Prof. Zhensu Sun)</a>（与<a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">杨洲教授 (Prof. Zhou Yang)</a> 紧密合作）。',
+      `导师：<a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">孙振俗教授 (Prof. Zhensu Sun)</a>（<a href="https://github.com/MayuLab" target="_blank" rel="noopener noreferrer" class="mayu-inline">${MAYU_ICON_HTML}<strong>码语实验室 MAYU Lab</strong></a>），并与<a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">杨洲教授 (Prof. Zhou Yang)</a> 紧密合作。`,
       '研究方向聚焦代码大模型、大模型压缩与大模型可解释性。',
     ],
   },

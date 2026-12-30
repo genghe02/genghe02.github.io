@@ -42,11 +42,11 @@ export const EDUCATION: ExperienceItem[] = [
     locationZh: '中国 · 广州',
     highlight: true,
     bulletsEn: [
-      `Advisor: <a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">Prof. Zhensu Sun</a> (<a href="https://github.com/MayuLab" target="_blank" rel="noopener noreferrer" class="mayu-inline">${MAYU_ICON_HTML}<strong>MAYU Lab</strong></a>), in close collaboration with <a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">Prof. Zhou Yang</a>.`,
+      `Advisor: <a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">Prof. Zhensu Sun</a> (<a href="https://github.com/MayuLab" target="_blank" rel="noopener noreferrer" class="mayu-inline">${MAYU_ICON_HTML}<strong>MAYU Lab</strong></a>), in close collaboration with <a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">Prof. Zhou Yang</a> (<a href="https://u-a-goose.github.io/" target="_blank" rel="noopener noreferrer">U-A-Goose</a> · <a href="https://u-a-goose.github.io/#honor-heading" target="_blank" rel="noopener noreferrer">Hall of Honor</a>).`,
       'Research on Code LLMs, LLM compression, and LLM interpretability.',
     ],
     bulletsZh: [
-      `导师：<a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">孙振俗教授 (Prof. Zhensu Sun)</a>（<a href="https://github.com/MayuLab" target="_blank" rel="noopener noreferrer" class="mayu-inline">${MAYU_ICON_HTML}<strong>码语实验室 MAYU Lab</strong></a>），并与<a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">杨洲教授 (Prof. Zhou Yang)</a> 紧密合作。`,
+      `导师：<a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">孙振俗教授 (Prof. Zhensu Sun)</a>（<a href="https://github.com/MayuLab" target="_blank" rel="noopener noreferrer" class="mayu-inline">${MAYU_ICON_HTML}<strong>码语实验室 MAYU Lab</strong></a>），并与<a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">杨洲教授 (Prof. Zhou Yang)</a>（<a href="https://u-a-goose.github.io/" target="_blank" rel="noopener noreferrer">U-A-Goose</a> · <a href="https://u-a-goose.github.io/#honor-heading" target="_blank" rel="noopener noreferrer">光荣榜</a>）紧密合作。`,
       '研究方向聚焦代码大模型、大模型压缩与大模型可解释性。',
     ],
   },
@@ -130,10 +130,10 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     dateEn: '2025.10',
     dateZh: '2025.10',
     bulletsEn: [
-      'Worked with <a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">Prof. Zhou Yang</a> on Code LLM and foundation model research.',
+      'Worked with <a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">Prof. Zhou Yang</a> (<a href="https://u-a-goose.github.io/" target="_blank" rel="noopener noreferrer">U-A-Goose</a>) on Code LLM and foundation model research.',
     ],
     bulletsZh: [
-      '与<a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">杨洲教授 (Prof. Zhou Yang)</a> 合作开展代码大模型（Code LLMs）与基础模型相关研究。',
+      '与<a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">杨洲教授 (Prof. Zhou Yang)</a>（<a href="https://u-a-goose.github.io/" target="_blank" rel="noopener noreferrer">U-A-Goose</a> 课题组）合作开展代码大模型（Code LLMs）与基础模型相关研究。',
     ],
   },
   {

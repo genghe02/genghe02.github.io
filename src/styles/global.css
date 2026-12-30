@@ -527,6 +527,19 @@ html[data-theme="dark"] .icon-moon { display: none; }
   vertical-align: -0.11em;
 }
 
+.goose-inline {
+  white-space: nowrap;
+}
+
+.goose-inline-icon {
+  display: inline-block;
+  height: 1.22em;
+  width: 1.22em;
+  object-fit: contain;
+  margin: 0 0.2em 0 0.04em;
+  vertical-align: -0.24em;
+}
+
 html[data-theme="dark"] .mayu-lockup-light {
   display: none !important;
 }

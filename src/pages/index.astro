@@ -67,16 +67,29 @@ const selectedAwards = AWARDS.slice(0, HOME_LIMITS.awards);
                 <span class="i18n-en">{PROFILE.statusBadge.en}</span>
                 <span class="i18n-zh">{PROFILE.statusBadge.zh}</span>
               </span>
-              <a
-                href="https://github.com/MayuLab"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mayu-hero-lockup"
-                aria-label="MAYU Lab (码语实验室)"
-              >
-                <img src="/img/logos/MAYU-lockup-h-duotone.svg" alt="码语实验室 MAYU LAB" class="mayu-lockup-light" />
-                <img src="/img/logos/MAYU-lockup-h-reversed.svg" alt="码语实验室 MAYU LAB" class="mayu-lockup-dark" />
-              </a>
+              <div class="hero-labs">
+                <a
+                  href="https://github.com/MayuLab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mayu-hero-lockup"
+                  aria-label="MAYU Lab (码语实验室)"
+                >
+                  <img src="/img/logos/MAYU-lockup-h-duotone.svg" alt="码语实验室 MAYU LAB" class="mayu-lockup-light" />
+                  <img src="/img/logos/MAYU-lockup-h-reversed.svg" alt="码语实验室 MAYU LAB" class="mayu-lockup-dark" />
+                </a>
+                <span class="hero-lab-sep" aria-hidden="true"></span>
+                <a
+                  href="https://u-a-goose.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="goose-hero-lockup"
+                  aria-label="U-A-Goose Research Group"
+                >
+                  <img src="/img/logos/u-a-goose.png" alt="U-A-Goose" class="goose-hero-img" />
+                  <span class="goose-hero-text">U-A-Goose</span>
+                </a>
+              </div>
             </div>
 
             <div class="identity-text">
@@ -483,13 +496,26 @@ const selectedAwards = AWARDS.slice(0, HOME_LIMITS.awards);
     padding: 22px 24px;
   }
 
-  /* Status Badge & Official MAYU Lab Horizontal Lockup */
+  /* Status Badge & Collaborating Labs Cluster (MAYU Lab + U-A-Goose) */
   .status-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px 14px;
     flex-wrap: wrap;
+  }
+
+  .hero-labs {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+  }
+
+  .hero-lab-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--border-hover);
   }
 
   .mayu-hero-lockup {
@@ -504,9 +530,37 @@ const selectedAwards = AWARDS.slice(0, HOME_LIMITS.awards);
   }
 
   .mayu-hero-lockup img {
-    height: 27px;
+    height: 26px;
     width: auto;
     display: block;
+  }
+
+  .goose-hero-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .goose-hero-lockup:hover {
+    opacity: 0.86;
+    transform: translateY(-0.5px);
+  }
+
+  .goose-hero-img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .goose-hero-text {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    color: var(--ink);
   }
 
   .status-badge {

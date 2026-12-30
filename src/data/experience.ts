@@ -45,11 +45,11 @@ export const EDUCATION: ExperienceItem[] = [
     locationZh: '中国 · 广州',
     highlight: true,
     bulletsEn: [
-      `Advisor: <a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">Prof. Zhensu Sun</a> (<a href="https://github.com/MayuLab" target="_blank" rel="noopener noreferrer" class="mayu-inline">${MAYU_ICON_HTML}<strong>MAYU Lab</strong></a>), in close collaboration with <a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">Prof. Zhou Yang</a> (<a href="https://u-a-goose.github.io/" target="_blank" rel="noopener noreferrer" class="goose-inline">${GOOSE_ICON_HTML}<strong>U-A-Goose</strong></a> · <a href="https://u-a-goose.github.io/#honor-heading" target="_blank" rel="noopener noreferrer">Hall of Honor</a> 🪿).`,
+      `Advisor: <a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">Prof. Zhensu Sun</a> (<a href="https://github.com/MayuLab" target="_blank" rel="noopener noreferrer" class="mayu-inline">${MAYU_ICON_HTML}<strong>MAYU Lab</strong></a>), in close collaboration with <a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">Prof. Zhou Yang</a> (<a href="https://u-a-goose.github.io/" target="_blank" rel="noopener noreferrer" class="goose-inline">${GOOSE_ICON_HTML}<strong>U-A-Goose</strong></a>).`,
       'Research on Code LLMs, LLM compression, and LLM interpretability.',
     ],
     bulletsZh: [
-      `导师：<a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">孙振俗教授 (Prof. Zhensu Sun)</a>（<a href="https://github.com/MayuLab" target="_blank" rel="noopener noreferrer" class="mayu-inline">${MAYU_ICON_HTML}<strong>码语实验室 MAYU Lab</strong></a>），并与<a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">杨洲教授 (Prof. Zhou Yang)</a>（<a href="https://u-a-goose.github.io/" target="_blank" rel="noopener noreferrer" class="goose-inline">${GOOSE_ICON_HTML}<strong>U-A-Goose</strong></a> · <a href="https://u-a-goose.github.io/#honor-heading" target="_blank" rel="noopener noreferrer">光荣榜</a> 🪿）紧密合作。`,
+      `导师：<a href="https://v587su.github.io/" target="_blank" rel="noopener noreferrer">孙振俗教授 (Prof. Zhensu Sun)</a>（<a href="https://github.com/MayuLab" target="_blank" rel="noopener noreferrer" class="mayu-inline">${MAYU_ICON_HTML}<strong>码语实验室 MAYU Lab</strong></a>），并与<a href="https://homepage.zhouyang.me/" target="_blank" rel="noopener noreferrer">杨洲教授 (Prof. Zhou Yang)</a>（<a href="https://u-a-goose.github.io/" target="_blank" rel="noopener noreferrer" class="goose-inline">${GOOSE_ICON_HTML}<strong>U-A-Goose</strong></a>）紧密合作。`,
       '研究方向聚焦代码大模型、大模型压缩与大模型可解释性。',
     ],
   },
